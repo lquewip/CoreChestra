@@ -18,3 +18,5 @@ For example, one worker can inventory callers while another checks compatibility
 Send the goal, permitted inputs and writes, constraints, acceptance test, and a short return format. Limit history to relevant evidence. Ask for changed paths, test results, unresolved questions and next dependencies. Prefer completion notifications over polling.
 
 When model selection is available and authorized, match current capabilities to the task. Use lightweight models for bounded extraction, general models for routine implementation and stronger reasoning for complex judgment. Respect local limits. Do not infer pricing from model names. On repeated failure, preserve evidence and change the approach or skill level before retrying. Stop when additional authority is required or no safe path remains.
+
+Before assigning another large unit, the lead or designated manager can [inspect the worker’s latest context estimate](monitoring.md). Checkpoint first if a transfer is warranted. Do not rotate an active writer mid-change.

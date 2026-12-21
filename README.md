@@ -4,7 +4,7 @@
 
 [한국어](README.ko.md) · [Quick start](#quick-start) · [Review levels](skills/agent-orchestration/references/verification.md) · [Handoff template](skills/agent-orchestration/assets/HANDOFF.template.md)
 
-**v0.1.0**  ·  Preview  ·  Markdown skill  ·  No runtime dependencies
+**v0.2.0** · Preview · Markdown skill with an optional [local context monitor](#context-monitor)
 
 ## Why I built this
 
@@ -29,6 +29,33 @@ Use $agent-orchestration to review the current diff for release.
 Focus on interactions between changes. Keep the review read-only.
 ```
 
+## Context monitor
+
+Before handing a worker another large task, check how much context its last call used. A short task might still fit. A large trace might be better handled by a fresh worker with a checkpoint.
+
+```text
+Use $agent-orchestration to check the current team’s context.
+Tell me who can continue and who should hand off. Don't change any files.
+```
+
+For a direct snapshot, run this from the repository root in a Codex shell with `CODEX_THREAD_ID` set. Omit `--tree` to inspect only the current thread.
+
+```sh
+python -B skills/agent-orchestration/scripts/context_monitor.py --tree
+```
+
+After a project-local install, use `.agents/skills/agent-orchestration/scripts/context_monitor.py` from the project root.
+
+| Example reading (synthetic) | Suggested next step |
+| --- | --- |
+| Lead at 56% | Prepare a short checkpoint if work will continue. |
+| Worker at 82% | Finish the current step, then consider a fresh worker. |
+| No fresh sample | Check manually. Missing data never means 0% used. |
+
+The monitor estimates context use from the latest reported call and that call's window size. It does not measure billing or account limits. It runs on demand and leaves worker changes to the lead.
+
+**Requirements and privacy.** The optional monitor uses Python 3.10+ and the local Codex SQLite and session log layout. It reads bounded portions of logs that may contain private conversations. Output uses anonymous node numbers and usage metadata. The script makes no network requests and saves no report. If the layout changes or local access is unavailable, use the [handoff guide](skills/agent-orchestration/references/continuity.md). See [monitoring details and thresholds](skills/agent-orchestration/references/monitoring.md).
+
 ## What changes during a task?
 
 | Situation | How the skill guides Codex |
@@ -49,6 +76,10 @@ The entry point routes each task to the relevant guides. Available models, agent
 ## Keep checkpoints private
 
 The template is blank. Save filled copies outside version control. Keep transcripts, personal settings, secrets and raw logs out of shared artifacts. This repository ignores new files by default. Review the allowlist and staged diff before adding a distribution file.
+
+## Test locally
+
+Run `python -B -m unittest discover -s tests -v` from the repository root. Tests use synthetic data in temporary directories.
 
 ## Next steps
 

@@ -15,3 +15,8 @@
 !/skills/agent-orchestration/references/continuity.md
 !/skills/agent-orchestration/assets/
 !/skills/agent-orchestration/assets/HANDOFF.template.md
+!/skills/agent-orchestration/scripts/
+!/skills/agent-orchestration/scripts/context_monitor.py
+!/skills/agent-orchestration/references/monitoring.md
+!/tests/
+!/tests/test_context_monitor.py
