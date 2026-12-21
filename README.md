@@ -6,7 +6,17 @@
 
 **v0.1.0**  ·  Preview  ·  Markdown skill  ·  No runtime dependencies
 
-A release review can start with one small change and grow into three interacting fixes. This skill helps Codex keep the review focused, assign independent checks where they pay off, and capture decisions before a long debugging session buries them.
+## Why I built this
+
+I wanted to tell Codex what I needed and how urgent it was. Instead, I kept making the same decisions before I could get back to the work. How many agents should I assign? Does this change need a deeper review? What will the next session need to know?
+
+Splitting a small task can cost more time and tokens than it saves. On a larger change, a second pair of eyes can catch a mistake that another round of editing would miss. I wanted Codex to weigh that trade-off without a long prompt every time.
+
+## What that looks like
+
+Imagine two features that share a date parser. Codex can split the feature tests, give one worker ownership of the parser, and ask a reviewer to check how the change affects both features. If the team pauses, a short handoff records the last passing test, any open decision and where to resume.
+
+You can ask for a faster turnaround while keeping the same review criteria. For a small, isolated fix, Codex can simply handle it in one pass.
 
 ## Quick start
 
