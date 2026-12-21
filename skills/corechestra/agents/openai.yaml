@@ -1,0 +1,4 @@
+interface:
+  display_name: "CoreChestra"
+  short_description: "Coordinate parallel work, reviews, and handoffs"
+  default_prompt: "Use $corechestra to plan this change, verify it, and leave a checkpoint if needed."

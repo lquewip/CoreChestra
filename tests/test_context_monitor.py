@@ -9,7 +9,7 @@ import sys
 import tempfile
 import unittest
 
-SCRIPT = Path(__file__).resolve().parents[1] / "skills/agent-orchestration/scripts/context_monitor.py"
+SCRIPT = Path(__file__).resolve().parents[1] / "skills/corechestra/scripts/context_monitor.py"
 spec = importlib.util.spec_from_file_location("monitor", SCRIPT)
 monitor = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(monitor)

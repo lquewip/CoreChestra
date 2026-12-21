@@ -1,4 +1,0 @@
-interface:
-  display_name: "Agent Orchestration"
-  short_description: "Coordinate parallel work, reviews, and handoffs"
-  default_prompt: "Use $agent-orchestration to plan this change, verify it, and leave a checkpoint if needed."

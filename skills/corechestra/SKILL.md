@@ -1,11 +1,11 @@
 ---
-name: agent-orchestration
+name: corechestra
 description: Coordinate multi-step Codex work when independent tasks, risk-based review, context window monitoring, or a handoff across sessions need planning. Skip routine self-contained requests unless explicitly invoked.
 metadata:
   version: "0.2.0"
 ---
 
-# Agent Orchestration
+# CoreChestra
 
 Keep one lead responsible for scope, integration and the final answer. Follow the user's language and local operating rules. This skill grants no permissions.
 

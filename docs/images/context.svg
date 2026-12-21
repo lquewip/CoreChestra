@@ -1,0 +1,338 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="569" viewBox="0 0 1200 569" role="img"><title>Context and handoffs, illustrated</title>
+<defs>
+<linearGradient id="night" x2="1" y2="1"><stop stop-color="#15243B"/><stop offset="1" stop-color="#081628"/></linearGradient>
+<linearGradient id="fire" gradientUnits="userSpaceOnUse" x1="-141" x2="126" y1="-145" y2="143"><stop stop-color="#9E2C0A"/><stop offset=".22" stop-color="#FF581C"/><stop offset=".55" stop-color="#FFB05C"/><stop offset=".85" stop-color="#FF6F32"/><stop offset="1" stop-color="#A6340C"/></linearGradient>
+<linearGradient id="voice"><stop stop-color="#FF713D"/><stop offset=".42" stop-color="#FFB664"/><stop offset=".66" stop-color="#98B0FF"/><stop offset="1" stop-color="#30D5BD"/></linearGradient>
+</defs>
+<rect x="0" y="0" width="1200" height="569" rx="0" fill="url(#night)"/>
+<g transform="translate(60 46)">
+<path d="M0 7l8 -18" fill="none" stroke="#FFA659" stroke-width="4" opacity="1" stroke-linecap="round"/>
+<path d="M7 7l8 -18" fill="none" stroke="#FFA659" stroke-width="4" opacity="1" stroke-linecap="round"/>
+<path d="M14 7l8 -18" fill="none" stroke="#FFA659" stroke-width="4" opacity="1" stroke-linecap="round"/>
+<path d="M21 7l8 -18" fill="none" stroke="#FFA659" stroke-width="4" opacity="1" stroke-linecap="round"/>
+</g>
+<text x="105" y="56" font-family="Inter,Arial,'Pretendard','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="32" font-weight="700" fill="#FCF9F2" letter-spacing="-1.5" text-anchor="start" >CoreChestra</text>
+<text x="309" y="53" font-family="Inter,Arial,'Pretendard','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="22" font-weight="400" fill="#BDC9D7" letter-spacing="-0.6" text-anchor="start" > / </text>
+<text x="338" y="53" font-family="Inter,Arial,'Pretendard','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="17" font-weight="600" fill="#FCF9F2" letter-spacing="2" text-anchor="start" >CONTEXT SNAPSHOT</text>
+<text x="1140" y="53" font-family="Inter,Arial,'Pretendard','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="19" font-weight="600" fill="#FCF9F2" letter-spacing="1.2" text-anchor="end" >04   /   04</text>
+<text x="57" y="146" font-family="Inter,Arial,'Pretendard','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="51" font-weight="750" fill="#FCF9F2" letter-spacing="-2.35" text-anchor="start" >CoreChestra prepares the handoff early</text>
+<g transform="translate(220 306)">
+<path d="M0 -85V-108" fill="none" stroke="#FFB773" stroke-width="3.6" opacity="1" transform="rotate(0)"/>
+<path d="M0 -85V-100" fill="none" stroke="#FFB773" stroke-width="2.8" opacity="1" transform="rotate(3.6)"/>
+<path d="M0 -85V-100" fill="none" stroke="#FFB773" stroke-width="2.8" opacity="1" transform="rotate(7.2)"/>
+<path d="M0 -85V-100" fill="none" stroke="#FFB773" stroke-width="2.8" opacity="1" transform="rotate(10.8)"/>
+<path d="M0 -85V-100" fill="none" stroke="#FFB773" stroke-width="2.8" opacity="1" transform="rotate(14.4)"/>
+<path d="M0 -85V-108" fill="none" stroke="#FFB773" stroke-width="3.6" opacity="1" transform="rotate(18)"/>
+<path d="M0 -85V-100" fill="none" stroke="#FFB773" stroke-width="2.8" opacity="1" transform="rotate(21.6)"/>
+<path d="M0 -85V-100" fill="none" stroke="#FFB773" stroke-width="2.8" opacity="1" transform="rotate(25.2)"/>
+<path d="M0 -85V-100" fill="none" stroke="#FFB773" stroke-width="2.8" opacity="1" transform="rotate(28.8)"/>
+<path d="M0 -85V-100" fill="none" stroke="#FFB773" stroke-width="2.8" opacity="1" transform="rotate(32.4)"/>
+<path d="M0 -85V-108" fill="none" stroke="#FFB773" stroke-width="3.6" opacity="1" transform="rotate(36)"/>
+<path d="M0 -85V-100" fill="none" stroke="#FFB773" stroke-width="2.8" opacity="1" transform="rotate(39.6)"/>
+<path d="M0 -85V-100" fill="none" stroke="#FFB773" stroke-width="2.8" opacity="1" transform="rotate(43.2)"/>
+<path d="M0 -85V-100" fill="none" stroke="#FFB773" stroke-width="2.8" opacity="1" transform="rotate(46.8)"/>
+<path d="M0 -85V-100" fill="none" stroke="#FFB773" stroke-width="2.8" opacity="1" transform="rotate(50.4)"/>
+<path d="M0 -85V-108" fill="none" stroke="#FFB773" stroke-width="3.6" opacity="1" transform="rotate(54)"/>
+<path d="M0 -85V-100" fill="none" stroke="#FFB773" stroke-width="2.8" opacity="1" transform="rotate(57.6)"/>
+<path d="M0 -85V-100" fill="none" stroke="#FFB773" stroke-width="2.8" opacity="1" transform="rotate(61.2)"/>
+<path d="M0 -85V-100" fill="none" stroke="#FFB773" stroke-width="2.8" opacity="1" transform="rotate(64.8)"/>
+<path d="M0 -85V-100" fill="none" stroke="#FFB773" stroke-width="2.8" opacity="1" transform="rotate(68.4)"/>
+<path d="M0 -85V-108" fill="none" stroke="#FFB773" stroke-width="3.6" opacity="1" transform="rotate(72)"/>
+<path d="M0 -85V-100" fill="none" stroke="#FFB773" stroke-width="2.8" opacity="1" transform="rotate(75.6)"/>
+<path d="M0 -85V-100" fill="none" stroke="#FFB773" stroke-width="2.8" opacity="1" transform="rotate(79.2)"/>
+<path d="M0 -85V-100" fill="none" stroke="#FFB773" stroke-width="2.8" opacity="1" transform="rotate(82.8)"/>
+<path d="M0 -85V-100" fill="none" stroke="#FFB773" stroke-width="2.8" opacity="1" transform="rotate(86.4)"/>
+<path d="M0 -85V-108" fill="none" stroke="#FFB773" stroke-width="3.6" opacity="1" transform="rotate(90)"/>
+<path d="M0 -85V-100" fill="none" stroke="#FFB773" stroke-width="2.8" opacity="1" transform="rotate(93.6)"/>
+<path d="M0 -85V-100" fill="none" stroke="#FFB773" stroke-width="2.8" opacity="1" transform="rotate(97.2)"/>
+<path d="M0 -85V-100" fill="none" stroke="#FFB773" stroke-width="2.8" opacity="1" transform="rotate(100.8)"/>
+<path d="M0 -85V-100" fill="none" stroke="#FFB773" stroke-width="2.8" opacity="1" transform="rotate(104.4)"/>
+<path d="M0 -85V-108" fill="none" stroke="#FFB773" stroke-width="3.6" opacity="1" transform="rotate(108)"/>
+<path d="M0 -85V-100" fill="none" stroke="#FFB773" stroke-width="2.8" opacity="1" transform="rotate(111.6)"/>
+<path d="M0 -85V-100" fill="none" stroke="#FFB773" stroke-width="2.8" opacity="1" transform="rotate(115.2)"/>
+<path d="M0 -85V-100" fill="none" stroke="#FFB773" stroke-width="2.8" opacity="1" transform="rotate(118.8)"/>
+<path d="M0 -85V-100" fill="none" stroke="#FFB773" stroke-width="2.8" opacity="1" transform="rotate(122.4)"/>
+<path d="M0 -85V-108" fill="none" stroke="#FFB773" stroke-width="3.6" opacity="1" transform="rotate(126)"/>
+<path d="M0 -85V-100" fill="none" stroke="#FFB773" stroke-width="2.8" opacity="1" transform="rotate(129.6)"/>
+<path d="M0 -85V-100" fill="none" stroke="#FFB773" stroke-width="2.8" opacity="1" transform="rotate(133.2)"/>
+<path d="M0 -85V-100" fill="none" stroke="#FFB773" stroke-width="2.8" opacity="1" transform="rotate(136.8)"/>
+<path d="M0 -85V-100" fill="none" stroke="#FFB773" stroke-width="2.8" opacity="1" transform="rotate(140.4)"/>
+<path d="M0 -85V-108" fill="none" stroke="#FFB773" stroke-width="3.6" opacity="1" transform="rotate(144)"/>
+<path d="M0 -85V-100" fill="none" stroke="#FFB773" stroke-width="2.8" opacity="1" transform="rotate(147.6)"/>
+<path d="M0 -85V-100" fill="none" stroke="#FFB773" stroke-width="2.8" opacity="1" transform="rotate(151.2)"/>
+<path d="M0 -85V-100" fill="none" stroke="#FFB773" stroke-width="2.8" opacity="1" transform="rotate(154.8)"/>
+<path d="M0 -85V-100" fill="none" stroke="#FFB773" stroke-width="2.8" opacity="1" transform="rotate(158.4)"/>
+<path d="M0 -85V-108" fill="none" stroke="#FFB773" stroke-width="3.6" opacity="1" transform="rotate(162)"/>
+<path d="M0 -85V-100" fill="none" stroke="#FFB773" stroke-width="2.8" opacity="1" transform="rotate(165.6)"/>
+<path d="M0 -85V-100" fill="none" stroke="#FFB773" stroke-width="2.8" opacity="1" transform="rotate(169.2)"/>
+<path d="M0 -85V-100" fill="none" stroke="#FFB773" stroke-width="2.8" opacity="1" transform="rotate(172.8)"/>
+<path d="M0 -85V-100" fill="none" stroke="#FFB773" stroke-width="2.8" opacity="1" transform="rotate(176.4)"/>
+<path d="M0 -85V-108" fill="none" stroke="#FFB773" stroke-width="3.6" opacity="1" transform="rotate(180)"/>
+<path d="M0 -85V-100" fill="none" stroke="#FFB773" stroke-width="2.8" opacity="1" transform="rotate(183.6)"/>
+<path d="M0 -85V-100" fill="none" stroke="#FFB773" stroke-width="2.8" opacity="1" transform="rotate(187.2)"/>
+<path d="M0 -85V-100" fill="none" stroke="#FFB773" stroke-width="2.8" opacity="1" transform="rotate(190.8)"/>
+<path d="M0 -85V-100" fill="none" stroke="#FFB773" stroke-width="2.8" opacity="1" transform="rotate(194.4)"/>
+<path d="M0 -85V-108" fill="none" stroke="#FFB773" stroke-width="3.6" opacity="1" transform="rotate(198)"/>
+<path d="M0 -85V-100" fill="none" stroke="#FFB773" stroke-width="2.8" opacity="1" transform="rotate(201.6)"/>
+<path d="M0 -85V-100" fill="none" stroke="#FFB773" stroke-width="2.8" opacity="1" transform="rotate(205.2)"/>
+<path d="M0 -85V-100" fill="none" stroke="#38465B" stroke-width="2.8" opacity="1" transform="rotate(208.8)"/>
+<path d="M0 -85V-100" fill="none" stroke="#38465B" stroke-width="2.8" opacity="1" transform="rotate(212.4)"/>
+<path d="M0 -85V-108" fill="none" stroke="#38465B" stroke-width="3.6" opacity="1" transform="rotate(216)"/>
+<path d="M0 -85V-100" fill="none" stroke="#38465B" stroke-width="2.8" opacity="1" transform="rotate(219.6)"/>
+<path d="M0 -85V-100" fill="none" stroke="#38465B" stroke-width="2.8" opacity="1" transform="rotate(223.2)"/>
+<path d="M0 -85V-100" fill="none" stroke="#38465B" stroke-width="2.8" opacity="1" transform="rotate(226.8)"/>
+<path d="M0 -85V-100" fill="none" stroke="#38465B" stroke-width="2.8" opacity="1" transform="rotate(230.4)"/>
+<path d="M0 -85V-108" fill="none" stroke="#38465B" stroke-width="3.6" opacity="1" transform="rotate(234)"/>
+<path d="M0 -85V-100" fill="none" stroke="#38465B" stroke-width="2.8" opacity="1" transform="rotate(237.6)"/>
+<path d="M0 -85V-100" fill="none" stroke="#38465B" stroke-width="2.8" opacity="1" transform="rotate(241.2)"/>
+<path d="M0 -85V-100" fill="none" stroke="#38465B" stroke-width="2.8" opacity="1" transform="rotate(244.8)"/>
+<path d="M0 -85V-100" fill="none" stroke="#38465B" stroke-width="2.8" opacity="1" transform="rotate(248.4)"/>
+<path d="M0 -85V-108" fill="none" stroke="#38465B" stroke-width="3.6" opacity="1" transform="rotate(252)"/>
+<path d="M0 -85V-100" fill="none" stroke="#38465B" stroke-width="2.8" opacity="1" transform="rotate(255.6)"/>
+<path d="M0 -85V-100" fill="none" stroke="#38465B" stroke-width="2.8" opacity="1" transform="rotate(259.2)"/>
+<path d="M0 -85V-100" fill="none" stroke="#38465B" stroke-width="2.8" opacity="1" transform="rotate(262.8)"/>
+<path d="M0 -85V-100" fill="none" stroke="#38465B" stroke-width="2.8" opacity="1" transform="rotate(266.4)"/>
+<path d="M0 -85V-108" fill="none" stroke="#38465B" stroke-width="3.6" opacity="1" transform="rotate(270)"/>
+<path d="M0 -85V-100" fill="none" stroke="#38465B" stroke-width="2.8" opacity="1" transform="rotate(273.6)"/>
+<path d="M0 -85V-100" fill="none" stroke="#38465B" stroke-width="2.8" opacity="1" transform="rotate(277.2)"/>
+<path d="M0 -85V-100" fill="none" stroke="#38465B" stroke-width="2.8" opacity="1" transform="rotate(280.8)"/>
+<path d="M0 -85V-100" fill="none" stroke="#38465B" stroke-width="2.8" opacity="1" transform="rotate(284.4)"/>
+<path d="M0 -85V-108" fill="none" stroke="#38465B" stroke-width="3.6" opacity="1" transform="rotate(288)"/>
+<path d="M0 -85V-100" fill="none" stroke="#38465B" stroke-width="2.8" opacity="1" transform="rotate(291.6)"/>
+<path d="M0 -85V-100" fill="none" stroke="#38465B" stroke-width="2.8" opacity="1" transform="rotate(295.2)"/>
+<path d="M0 -85V-100" fill="none" stroke="#38465B" stroke-width="2.8" opacity="1" transform="rotate(298.8)"/>
+<path d="M0 -85V-100" fill="none" stroke="#38465B" stroke-width="2.8" opacity="1" transform="rotate(302.4)"/>
+<path d="M0 -85V-108" fill="none" stroke="#38465B" stroke-width="3.6" opacity="1" transform="rotate(306)"/>
+<path d="M0 -85V-100" fill="none" stroke="#38465B" stroke-width="2.8" opacity="1" transform="rotate(309.6)"/>
+<path d="M0 -85V-100" fill="none" stroke="#38465B" stroke-width="2.8" opacity="1" transform="rotate(313.2)"/>
+<path d="M0 -85V-100" fill="none" stroke="#38465B" stroke-width="2.8" opacity="1" transform="rotate(316.8)"/>
+<path d="M0 -85V-100" fill="none" stroke="#38465B" stroke-width="2.8" opacity="1" transform="rotate(320.4)"/>
+<path d="M0 -85V-108" fill="none" stroke="#38465B" stroke-width="3.6" opacity="1" transform="rotate(324)"/>
+<path d="M0 -85V-100" fill="none" stroke="#38465B" stroke-width="2.8" opacity="1" transform="rotate(327.6)"/>
+<path d="M0 -85V-100" fill="none" stroke="#38465B" stroke-width="2.8" opacity="1" transform="rotate(331.2)"/>
+<path d="M0 -85V-100" fill="none" stroke="#38465B" stroke-width="2.8" opacity="1" transform="rotate(334.8)"/>
+<path d="M0 -85V-100" fill="none" stroke="#38465B" stroke-width="2.8" opacity="1" transform="rotate(338.4)"/>
+<path d="M0 -85V-108" fill="none" stroke="#38465B" stroke-width="3.6" opacity="1" transform="rotate(342)"/>
+<path d="M0 -85V-100" fill="none" stroke="#38465B" stroke-width="2.8" opacity="1" transform="rotate(345.6)"/>
+<path d="M0 -85V-100" fill="none" stroke="#38465B" stroke-width="2.8" opacity="1" transform="rotate(349.2)"/>
+<path d="M0 -85V-100" fill="none" stroke="#38465B" stroke-width="2.8" opacity="1" transform="rotate(352.8)"/>
+<path d="M0 -85V-100" fill="none" stroke="#38465B" stroke-width="2.8" opacity="1" transform="rotate(356.4)"/>
+<text x="-12" y="18" font-family="Inter,Arial,'Pretendard','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="65" font-weight="500" fill="#FCF9F2" letter-spacing="-2" text-anchor="middle" >58</text>
+<text x="39" y="17" font-family="Inter,Arial,'Pretendard','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="23" font-weight="600" fill="#FFB773" letter-spacing="-0.5" text-anchor="middle" >%</text>
+</g>
+<text x="220" y="461" font-family="Inter,Arial,'Pretendard','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="28" font-weight="650" fill="#FFB773" letter-spacing="-1" text-anchor="middle" >Lead</text>
+<text x="220" y="499" font-family="Inter,Arial,'Pretendard','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="23" font-weight="500" fill="#FCF9F2" letter-spacing="-0.8" text-anchor="middle" >Prepare a handoff</text>
+<g transform="translate(600 306)">
+<path d="M0 -85V-108" fill="none" stroke="#72DDCE" stroke-width="3.6" opacity="1" transform="rotate(0)"/>
+<path d="M0 -85V-100" fill="none" stroke="#72DDCE" stroke-width="2.8" opacity="1" transform="rotate(3.6)"/>
+<path d="M0 -85V-100" fill="none" stroke="#72DDCE" stroke-width="2.8" opacity="1" transform="rotate(7.2)"/>
+<path d="M0 -85V-100" fill="none" stroke="#72DDCE" stroke-width="2.8" opacity="1" transform="rotate(10.8)"/>
+<path d="M0 -85V-100" fill="none" stroke="#72DDCE" stroke-width="2.8" opacity="1" transform="rotate(14.4)"/>
+<path d="M0 -85V-108" fill="none" stroke="#72DDCE" stroke-width="3.6" opacity="1" transform="rotate(18)"/>
+<path d="M0 -85V-100" fill="none" stroke="#72DDCE" stroke-width="2.8" opacity="1" transform="rotate(21.6)"/>
+<path d="M0 -85V-100" fill="none" stroke="#72DDCE" stroke-width="2.8" opacity="1" transform="rotate(25.2)"/>
+<path d="M0 -85V-100" fill="none" stroke="#72DDCE" stroke-width="2.8" opacity="1" transform="rotate(28.8)"/>
+<path d="M0 -85V-100" fill="none" stroke="#72DDCE" stroke-width="2.8" opacity="1" transform="rotate(32.4)"/>
+<path d="M0 -85V-108" fill="none" stroke="#72DDCE" stroke-width="3.6" opacity="1" transform="rotate(36)"/>
+<path d="M0 -85V-100" fill="none" stroke="#72DDCE" stroke-width="2.8" opacity="1" transform="rotate(39.6)"/>
+<path d="M0 -85V-100" fill="none" stroke="#72DDCE" stroke-width="2.8" opacity="1" transform="rotate(43.2)"/>
+<path d="M0 -85V-100" fill="none" stroke="#72DDCE" stroke-width="2.8" opacity="1" transform="rotate(46.8)"/>
+<path d="M0 -85V-100" fill="none" stroke="#72DDCE" stroke-width="2.8" opacity="1" transform="rotate(50.4)"/>
+<path d="M0 -85V-108" fill="none" stroke="#72DDCE" stroke-width="3.6" opacity="1" transform="rotate(54)"/>
+<path d="M0 -85V-100" fill="none" stroke="#72DDCE" stroke-width="2.8" opacity="1" transform="rotate(57.6)"/>
+<path d="M0 -85V-100" fill="none" stroke="#72DDCE" stroke-width="2.8" opacity="1" transform="rotate(61.2)"/>
+<path d="M0 -85V-100" fill="none" stroke="#72DDCE" stroke-width="2.8" opacity="1" transform="rotate(64.8)"/>
+<path d="M0 -85V-100" fill="none" stroke="#72DDCE" stroke-width="2.8" opacity="1" transform="rotate(68.4)"/>
+<path d="M0 -85V-108" fill="none" stroke="#72DDCE" stroke-width="3.6" opacity="1" transform="rotate(72)"/>
+<path d="M0 -85V-100" fill="none" stroke="#72DDCE" stroke-width="2.8" opacity="1" transform="rotate(75.6)"/>
+<path d="M0 -85V-100" fill="none" stroke="#72DDCE" stroke-width="2.8" opacity="1" transform="rotate(79.2)"/>
+<path d="M0 -85V-100" fill="none" stroke="#72DDCE" stroke-width="2.8" opacity="1" transform="rotate(82.8)"/>
+<path d="M0 -85V-100" fill="none" stroke="#72DDCE" stroke-width="2.8" opacity="1" transform="rotate(86.4)"/>
+<path d="M0 -85V-108" fill="none" stroke="#72DDCE" stroke-width="3.6" opacity="1" transform="rotate(90)"/>
+<path d="M0 -85V-100" fill="none" stroke="#72DDCE" stroke-width="2.8" opacity="1" transform="rotate(93.6)"/>
+<path d="M0 -85V-100" fill="none" stroke="#72DDCE" stroke-width="2.8" opacity="1" transform="rotate(97.2)"/>
+<path d="M0 -85V-100" fill="none" stroke="#72DDCE" stroke-width="2.8" opacity="1" transform="rotate(100.8)"/>
+<path d="M0 -85V-100" fill="none" stroke="#72DDCE" stroke-width="2.8" opacity="1" transform="rotate(104.4)"/>
+<path d="M0 -85V-108" fill="none" stroke="#72DDCE" stroke-width="3.6" opacity="1" transform="rotate(108)"/>
+<path d="M0 -85V-100" fill="none" stroke="#38465B" stroke-width="2.8" opacity="1" transform="rotate(111.6)"/>
+<path d="M0 -85V-100" fill="none" stroke="#38465B" stroke-width="2.8" opacity="1" transform="rotate(115.2)"/>
+<path d="M0 -85V-100" fill="none" stroke="#38465B" stroke-width="2.8" opacity="1" transform="rotate(118.8)"/>
+<path d="M0 -85V-100" fill="none" stroke="#38465B" stroke-width="2.8" opacity="1" transform="rotate(122.4)"/>
+<path d="M0 -85V-108" fill="none" stroke="#38465B" stroke-width="3.6" opacity="1" transform="rotate(126)"/>
+<path d="M0 -85V-100" fill="none" stroke="#38465B" stroke-width="2.8" opacity="1" transform="rotate(129.6)"/>
+<path d="M0 -85V-100" fill="none" stroke="#38465B" stroke-width="2.8" opacity="1" transform="rotate(133.2)"/>
+<path d="M0 -85V-100" fill="none" stroke="#38465B" stroke-width="2.8" opacity="1" transform="rotate(136.8)"/>
+<path d="M0 -85V-100" fill="none" stroke="#38465B" stroke-width="2.8" opacity="1" transform="rotate(140.4)"/>
+<path d="M0 -85V-108" fill="none" stroke="#38465B" stroke-width="3.6" opacity="1" transform="rotate(144)"/>
+<path d="M0 -85V-100" fill="none" stroke="#38465B" stroke-width="2.8" opacity="1" transform="rotate(147.6)"/>
+<path d="M0 -85V-100" fill="none" stroke="#38465B" stroke-width="2.8" opacity="1" transform="rotate(151.2)"/>
+<path d="M0 -85V-100" fill="none" stroke="#38465B" stroke-width="2.8" opacity="1" transform="rotate(154.8)"/>
+<path d="M0 -85V-100" fill="none" stroke="#38465B" stroke-width="2.8" opacity="1" transform="rotate(158.4)"/>
+<path d="M0 -85V-108" fill="none" stroke="#38465B" stroke-width="3.6" opacity="1" transform="rotate(162)"/>
+<path d="M0 -85V-100" fill="none" stroke="#38465B" stroke-width="2.8" opacity="1" transform="rotate(165.6)"/>
+<path d="M0 -85V-100" fill="none" stroke="#38465B" stroke-width="2.8" opacity="1" transform="rotate(169.2)"/>
+<path d="M0 -85V-100" fill="none" stroke="#38465B" stroke-width="2.8" opacity="1" transform="rotate(172.8)"/>
+<path d="M0 -85V-100" fill="none" stroke="#38465B" stroke-width="2.8" opacity="1" transform="rotate(176.4)"/>
+<path d="M0 -85V-108" fill="none" stroke="#38465B" stroke-width="3.6" opacity="1" transform="rotate(180)"/>
+<path d="M0 -85V-100" fill="none" stroke="#38465B" stroke-width="2.8" opacity="1" transform="rotate(183.6)"/>
+<path d="M0 -85V-100" fill="none" stroke="#38465B" stroke-width="2.8" opacity="1" transform="rotate(187.2)"/>
+<path d="M0 -85V-100" fill="none" stroke="#38465B" stroke-width="2.8" opacity="1" transform="rotate(190.8)"/>
+<path d="M0 -85V-100" fill="none" stroke="#38465B" stroke-width="2.8" opacity="1" transform="rotate(194.4)"/>
+<path d="M0 -85V-108" fill="none" stroke="#38465B" stroke-width="3.6" opacity="1" transform="rotate(198)"/>
+<path d="M0 -85V-100" fill="none" stroke="#38465B" stroke-width="2.8" opacity="1" transform="rotate(201.6)"/>
+<path d="M0 -85V-100" fill="none" stroke="#38465B" stroke-width="2.8" opacity="1" transform="rotate(205.2)"/>
+<path d="M0 -85V-100" fill="none" stroke="#38465B" stroke-width="2.8" opacity="1" transform="rotate(208.8)"/>
+<path d="M0 -85V-100" fill="none" stroke="#38465B" stroke-width="2.8" opacity="1" transform="rotate(212.4)"/>
+<path d="M0 -85V-108" fill="none" stroke="#38465B" stroke-width="3.6" opacity="1" transform="rotate(216)"/>
+<path d="M0 -85V-100" fill="none" stroke="#38465B" stroke-width="2.8" opacity="1" transform="rotate(219.6)"/>
+<path d="M0 -85V-100" fill="none" stroke="#38465B" stroke-width="2.8" opacity="1" transform="rotate(223.2)"/>
+<path d="M0 -85V-100" fill="none" stroke="#38465B" stroke-width="2.8" opacity="1" transform="rotate(226.8)"/>
+<path d="M0 -85V-100" fill="none" stroke="#38465B" stroke-width="2.8" opacity="1" transform="rotate(230.4)"/>
+<path d="M0 -85V-108" fill="none" stroke="#38465B" stroke-width="3.6" opacity="1" transform="rotate(234)"/>
+<path d="M0 -85V-100" fill="none" stroke="#38465B" stroke-width="2.8" opacity="1" transform="rotate(237.6)"/>
+<path d="M0 -85V-100" fill="none" stroke="#38465B" stroke-width="2.8" opacity="1" transform="rotate(241.2)"/>
+<path d="M0 -85V-100" fill="none" stroke="#38465B" stroke-width="2.8" opacity="1" transform="rotate(244.8)"/>
+<path d="M0 -85V-100" fill="none" stroke="#38465B" stroke-width="2.8" opacity="1" transform="rotate(248.4)"/>
+<path d="M0 -85V-108" fill="none" stroke="#38465B" stroke-width="3.6" opacity="1" transform="rotate(252)"/>
+<path d="M0 -85V-100" fill="none" stroke="#38465B" stroke-width="2.8" opacity="1" transform="rotate(255.6)"/>
+<path d="M0 -85V-100" fill="none" stroke="#38465B" stroke-width="2.8" opacity="1" transform="rotate(259.2)"/>
+<path d="M0 -85V-100" fill="none" stroke="#38465B" stroke-width="2.8" opacity="1" transform="rotate(262.8)"/>
+<path d="M0 -85V-100" fill="none" stroke="#38465B" stroke-width="2.8" opacity="1" transform="rotate(266.4)"/>
+<path d="M0 -85V-108" fill="none" stroke="#38465B" stroke-width="3.6" opacity="1" transform="rotate(270)"/>
+<path d="M0 -85V-100" fill="none" stroke="#38465B" stroke-width="2.8" opacity="1" transform="rotate(273.6)"/>
+<path d="M0 -85V-100" fill="none" stroke="#38465B" stroke-width="2.8" opacity="1" transform="rotate(277.2)"/>
+<path d="M0 -85V-100" fill="none" stroke="#38465B" stroke-width="2.8" opacity="1" transform="rotate(280.8)"/>
+<path d="M0 -85V-100" fill="none" stroke="#38465B" stroke-width="2.8" opacity="1" transform="rotate(284.4)"/>
+<path d="M0 -85V-108" fill="none" stroke="#38465B" stroke-width="3.6" opacity="1" transform="rotate(288)"/>
+<path d="M0 -85V-100" fill="none" stroke="#38465B" stroke-width="2.8" opacity="1" transform="rotate(291.6)"/>
+<path d="M0 -85V-100" fill="none" stroke="#38465B" stroke-width="2.8" opacity="1" transform="rotate(295.2)"/>
+<path d="M0 -85V-100" fill="none" stroke="#38465B" stroke-width="2.8" opacity="1" transform="rotate(298.8)"/>
+<path d="M0 -85V-100" fill="none" stroke="#38465B" stroke-width="2.8" opacity="1" transform="rotate(302.4)"/>
+<path d="M0 -85V-108" fill="none" stroke="#38465B" stroke-width="3.6" opacity="1" transform="rotate(306)"/>
+<path d="M0 -85V-100" fill="none" stroke="#38465B" stroke-width="2.8" opacity="1" transform="rotate(309.6)"/>
+<path d="M0 -85V-100" fill="none" stroke="#38465B" stroke-width="2.8" opacity="1" transform="rotate(313.2)"/>
+<path d="M0 -85V-100" fill="none" stroke="#38465B" stroke-width="2.8" opacity="1" transform="rotate(316.8)"/>
+<path d="M0 -85V-100" fill="none" stroke="#38465B" stroke-width="2.8" opacity="1" transform="rotate(320.4)"/>
+<path d="M0 -85V-108" fill="none" stroke="#38465B" stroke-width="3.6" opacity="1" transform="rotate(324)"/>
+<path d="M0 -85V-100" fill="none" stroke="#38465B" stroke-width="2.8" opacity="1" transform="rotate(327.6)"/>
+<path d="M0 -85V-100" fill="none" stroke="#38465B" stroke-width="2.8" opacity="1" transform="rotate(331.2)"/>
+<path d="M0 -85V-100" fill="none" stroke="#38465B" stroke-width="2.8" opacity="1" transform="rotate(334.8)"/>
+<path d="M0 -85V-100" fill="none" stroke="#38465B" stroke-width="2.8" opacity="1" transform="rotate(338.4)"/>
+<path d="M0 -85V-108" fill="none" stroke="#38465B" stroke-width="3.6" opacity="1" transform="rotate(342)"/>
+<path d="M0 -85V-100" fill="none" stroke="#38465B" stroke-width="2.8" opacity="1" transform="rotate(345.6)"/>
+<path d="M0 -85V-100" fill="none" stroke="#38465B" stroke-width="2.8" opacity="1" transform="rotate(349.2)"/>
+<path d="M0 -85V-100" fill="none" stroke="#38465B" stroke-width="2.8" opacity="1" transform="rotate(352.8)"/>
+<path d="M0 -85V-100" fill="none" stroke="#38465B" stroke-width="2.8" opacity="1" transform="rotate(356.4)"/>
+<text x="-12" y="18" font-family="Inter,Arial,'Pretendard','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="65" font-weight="500" fill="#FCF9F2" letter-spacing="-2" text-anchor="middle" >31</text>
+<text x="39" y="17" font-family="Inter,Arial,'Pretendard','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="23" font-weight="600" fill="#72DDCE" letter-spacing="-0.5" text-anchor="middle" >%</text>
+</g>
+<text x="600" y="461" font-family="Inter,Arial,'Pretendard','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="28" font-weight="650" fill="#72DDCE" letter-spacing="-1" text-anchor="middle" >Worker A</text>
+<text x="600" y="499" font-family="Inter,Arial,'Pretendard','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="23" font-weight="500" fill="#FCF9F2" letter-spacing="-0.8" text-anchor="middle" >Continue working</text>
+<g transform="translate(980 306)">
+<path d="M0 -85V-108" fill="none" stroke="#B3C3FF" stroke-width="3.6" opacity="1" transform="rotate(0)"/>
+<path d="M0 -85V-100" fill="none" stroke="#B3C3FF" stroke-width="2.8" opacity="1" transform="rotate(3.6)"/>
+<path d="M0 -85V-100" fill="none" stroke="#B3C3FF" stroke-width="2.8" opacity="1" transform="rotate(7.2)"/>
+<path d="M0 -85V-100" fill="none" stroke="#B3C3FF" stroke-width="2.8" opacity="1" transform="rotate(10.8)"/>
+<path d="M0 -85V-100" fill="none" stroke="#B3C3FF" stroke-width="2.8" opacity="1" transform="rotate(14.4)"/>
+<path d="M0 -85V-108" fill="none" stroke="#B3C3FF" stroke-width="3.6" opacity="1" transform="rotate(18)"/>
+<path d="M0 -85V-100" fill="none" stroke="#B3C3FF" stroke-width="2.8" opacity="1" transform="rotate(21.6)"/>
+<path d="M0 -85V-100" fill="none" stroke="#B3C3FF" stroke-width="2.8" opacity="1" transform="rotate(25.2)"/>
+<path d="M0 -85V-100" fill="none" stroke="#B3C3FF" stroke-width="2.8" opacity="1" transform="rotate(28.8)"/>
+<path d="M0 -85V-100" fill="none" stroke="#B3C3FF" stroke-width="2.8" opacity="1" transform="rotate(32.4)"/>
+<path d="M0 -85V-108" fill="none" stroke="#B3C3FF" stroke-width="3.6" opacity="1" transform="rotate(36)"/>
+<path d="M0 -85V-100" fill="none" stroke="#B3C3FF" stroke-width="2.8" opacity="1" transform="rotate(39.6)"/>
+<path d="M0 -85V-100" fill="none" stroke="#B3C3FF" stroke-width="2.8" opacity="1" transform="rotate(43.2)"/>
+<path d="M0 -85V-100" fill="none" stroke="#B3C3FF" stroke-width="2.8" opacity="1" transform="rotate(46.8)"/>
+<path d="M0 -85V-100" fill="none" stroke="#B3C3FF" stroke-width="2.8" opacity="1" transform="rotate(50.4)"/>
+<path d="M0 -85V-108" fill="none" stroke="#B3C3FF" stroke-width="3.6" opacity="1" transform="rotate(54)"/>
+<path d="M0 -85V-100" fill="none" stroke="#B3C3FF" stroke-width="2.8" opacity="1" transform="rotate(57.6)"/>
+<path d="M0 -85V-100" fill="none" stroke="#B3C3FF" stroke-width="2.8" opacity="1" transform="rotate(61.2)"/>
+<path d="M0 -85V-100" fill="none" stroke="#B3C3FF" stroke-width="2.8" opacity="1" transform="rotate(64.8)"/>
+<path d="M0 -85V-100" fill="none" stroke="#B3C3FF" stroke-width="2.8" opacity="1" transform="rotate(68.4)"/>
+<path d="M0 -85V-108" fill="none" stroke="#B3C3FF" stroke-width="3.6" opacity="1" transform="rotate(72)"/>
+<path d="M0 -85V-100" fill="none" stroke="#B3C3FF" stroke-width="2.8" opacity="1" transform="rotate(75.6)"/>
+<path d="M0 -85V-100" fill="none" stroke="#B3C3FF" stroke-width="2.8" opacity="1" transform="rotate(79.2)"/>
+<path d="M0 -85V-100" fill="none" stroke="#B3C3FF" stroke-width="2.8" opacity="1" transform="rotate(82.8)"/>
+<path d="M0 -85V-100" fill="none" stroke="#B3C3FF" stroke-width="2.8" opacity="1" transform="rotate(86.4)"/>
+<path d="M0 -85V-108" fill="none" stroke="#B3C3FF" stroke-width="3.6" opacity="1" transform="rotate(90)"/>
+<path d="M0 -85V-100" fill="none" stroke="#B3C3FF" stroke-width="2.8" opacity="1" transform="rotate(93.6)"/>
+<path d="M0 -85V-100" fill="none" stroke="#B3C3FF" stroke-width="2.8" opacity="1" transform="rotate(97.2)"/>
+<path d="M0 -85V-100" fill="none" stroke="#B3C3FF" stroke-width="2.8" opacity="1" transform="rotate(100.8)"/>
+<path d="M0 -85V-100" fill="none" stroke="#B3C3FF" stroke-width="2.8" opacity="1" transform="rotate(104.4)"/>
+<path d="M0 -85V-108" fill="none" stroke="#B3C3FF" stroke-width="3.6" opacity="1" transform="rotate(108)"/>
+<path d="M0 -85V-100" fill="none" stroke="#B3C3FF" stroke-width="2.8" opacity="1" transform="rotate(111.6)"/>
+<path d="M0 -85V-100" fill="none" stroke="#B3C3FF" stroke-width="2.8" opacity="1" transform="rotate(115.2)"/>
+<path d="M0 -85V-100" fill="none" stroke="#B3C3FF" stroke-width="2.8" opacity="1" transform="rotate(118.8)"/>
+<path d="M0 -85V-100" fill="none" stroke="#B3C3FF" stroke-width="2.8" opacity="1" transform="rotate(122.4)"/>
+<path d="M0 -85V-108" fill="none" stroke="#B3C3FF" stroke-width="3.6" opacity="1" transform="rotate(126)"/>
+<path d="M0 -85V-100" fill="none" stroke="#B3C3FF" stroke-width="2.8" opacity="1" transform="rotate(129.6)"/>
+<path d="M0 -85V-100" fill="none" stroke="#B3C3FF" stroke-width="2.8" opacity="1" transform="rotate(133.2)"/>
+<path d="M0 -85V-100" fill="none" stroke="#B3C3FF" stroke-width="2.8" opacity="1" transform="rotate(136.8)"/>
+<path d="M0 -85V-100" fill="none" stroke="#B3C3FF" stroke-width="2.8" opacity="1" transform="rotate(140.4)"/>
+<path d="M0 -85V-108" fill="none" stroke="#B3C3FF" stroke-width="3.6" opacity="1" transform="rotate(144)"/>
+<path d="M0 -85V-100" fill="none" stroke="#B3C3FF" stroke-width="2.8" opacity="1" transform="rotate(147.6)"/>
+<path d="M0 -85V-100" fill="none" stroke="#B3C3FF" stroke-width="2.8" opacity="1" transform="rotate(151.2)"/>
+<path d="M0 -85V-100" fill="none" stroke="#B3C3FF" stroke-width="2.8" opacity="1" transform="rotate(154.8)"/>
+<path d="M0 -85V-100" fill="none" stroke="#B3C3FF" stroke-width="2.8" opacity="1" transform="rotate(158.4)"/>
+<path d="M0 -85V-108" fill="none" stroke="#B3C3FF" stroke-width="3.6" opacity="1" transform="rotate(162)"/>
+<path d="M0 -85V-100" fill="none" stroke="#B3C3FF" stroke-width="2.8" opacity="1" transform="rotate(165.6)"/>
+<path d="M0 -85V-100" fill="none" stroke="#B3C3FF" stroke-width="2.8" opacity="1" transform="rotate(169.2)"/>
+<path d="M0 -85V-100" fill="none" stroke="#B3C3FF" stroke-width="2.8" opacity="1" transform="rotate(172.8)"/>
+<path d="M0 -85V-100" fill="none" stroke="#B3C3FF" stroke-width="2.8" opacity="1" transform="rotate(176.4)"/>
+<path d="M0 -85V-108" fill="none" stroke="#B3C3FF" stroke-width="3.6" opacity="1" transform="rotate(180)"/>
+<path d="M0 -85V-100" fill="none" stroke="#B3C3FF" stroke-width="2.8" opacity="1" transform="rotate(183.6)"/>
+<path d="M0 -85V-100" fill="none" stroke="#B3C3FF" stroke-width="2.8" opacity="1" transform="rotate(187.2)"/>
+<path d="M0 -85V-100" fill="none" stroke="#B3C3FF" stroke-width="2.8" opacity="1" transform="rotate(190.8)"/>
+<path d="M0 -85V-100" fill="none" stroke="#B3C3FF" stroke-width="2.8" opacity="1" transform="rotate(194.4)"/>
+<path d="M0 -85V-108" fill="none" stroke="#B3C3FF" stroke-width="3.6" opacity="1" transform="rotate(198)"/>
+<path d="M0 -85V-100" fill="none" stroke="#B3C3FF" stroke-width="2.8" opacity="1" transform="rotate(201.6)"/>
+<path d="M0 -85V-100" fill="none" stroke="#B3C3FF" stroke-width="2.8" opacity="1" transform="rotate(205.2)"/>
+<path d="M0 -85V-100" fill="none" stroke="#B3C3FF" stroke-width="2.8" opacity="1" transform="rotate(208.8)"/>
+<path d="M0 -85V-100" fill="none" stroke="#B3C3FF" stroke-width="2.8" opacity="1" transform="rotate(212.4)"/>
+<path d="M0 -85V-108" fill="none" stroke="#B3C3FF" stroke-width="3.6" opacity="1" transform="rotate(216)"/>
+<path d="M0 -85V-100" fill="none" stroke="#B3C3FF" stroke-width="2.8" opacity="1" transform="rotate(219.6)"/>
+<path d="M0 -85V-100" fill="none" stroke="#B3C3FF" stroke-width="2.8" opacity="1" transform="rotate(223.2)"/>
+<path d="M0 -85V-100" fill="none" stroke="#B3C3FF" stroke-width="2.8" opacity="1" transform="rotate(226.8)"/>
+<path d="M0 -85V-100" fill="none" stroke="#B3C3FF" stroke-width="2.8" opacity="1" transform="rotate(230.4)"/>
+<path d="M0 -85V-108" fill="none" stroke="#B3C3FF" stroke-width="3.6" opacity="1" transform="rotate(234)"/>
+<path d="M0 -85V-100" fill="none" stroke="#B3C3FF" stroke-width="2.8" opacity="1" transform="rotate(237.6)"/>
+<path d="M0 -85V-100" fill="none" stroke="#B3C3FF" stroke-width="2.8" opacity="1" transform="rotate(241.2)"/>
+<path d="M0 -85V-100" fill="none" stroke="#B3C3FF" stroke-width="2.8" opacity="1" transform="rotate(244.8)"/>
+<path d="M0 -85V-100" fill="none" stroke="#B3C3FF" stroke-width="2.8" opacity="1" transform="rotate(248.4)"/>
+<path d="M0 -85V-108" fill="none" stroke="#B3C3FF" stroke-width="3.6" opacity="1" transform="rotate(252)"/>
+<path d="M0 -85V-100" fill="none" stroke="#B3C3FF" stroke-width="2.8" opacity="1" transform="rotate(255.6)"/>
+<path d="M0 -85V-100" fill="none" stroke="#B3C3FF" stroke-width="2.8" opacity="1" transform="rotate(259.2)"/>
+<path d="M0 -85V-100" fill="none" stroke="#B3C3FF" stroke-width="2.8" opacity="1" transform="rotate(262.8)"/>
+<path d="M0 -85V-100" fill="none" stroke="#B3C3FF" stroke-width="2.8" opacity="1" transform="rotate(266.4)"/>
+<path d="M0 -85V-108" fill="none" stroke="#B3C3FF" stroke-width="3.6" opacity="1" transform="rotate(270)"/>
+<path d="M0 -85V-100" fill="none" stroke="#B3C3FF" stroke-width="2.8" opacity="1" transform="rotate(273.6)"/>
+<path d="M0 -85V-100" fill="none" stroke="#B3C3FF" stroke-width="2.8" opacity="1" transform="rotate(277.2)"/>
+<path d="M0 -85V-100" fill="none" stroke="#B3C3FF" stroke-width="2.8" opacity="1" transform="rotate(280.8)"/>
+<path d="M0 -85V-100" fill="none" stroke="#B3C3FF" stroke-width="2.8" opacity="1" transform="rotate(284.4)"/>
+<path d="M0 -85V-108" fill="none" stroke="#B3C3FF" stroke-width="3.6" opacity="1" transform="rotate(288)"/>
+<path d="M0 -85V-100" fill="none" stroke="#B3C3FF" stroke-width="2.8" opacity="1" transform="rotate(291.6)"/>
+<path d="M0 -85V-100" fill="none" stroke="#B3C3FF" stroke-width="2.8" opacity="1" transform="rotate(295.2)"/>
+<path d="M0 -85V-100" fill="none" stroke="#38465B" stroke-width="2.8" opacity="1" transform="rotate(298.8)"/>
+<path d="M0 -85V-100" fill="none" stroke="#38465B" stroke-width="2.8" opacity="1" transform="rotate(302.4)"/>
+<path d="M0 -85V-108" fill="none" stroke="#38465B" stroke-width="3.6" opacity="1" transform="rotate(306)"/>
+<path d="M0 -85V-100" fill="none" stroke="#38465B" stroke-width="2.8" opacity="1" transform="rotate(309.6)"/>
+<path d="M0 -85V-100" fill="none" stroke="#38465B" stroke-width="2.8" opacity="1" transform="rotate(313.2)"/>
+<path d="M0 -85V-100" fill="none" stroke="#38465B" stroke-width="2.8" opacity="1" transform="rotate(316.8)"/>
+<path d="M0 -85V-100" fill="none" stroke="#38465B" stroke-width="2.8" opacity="1" transform="rotate(320.4)"/>
+<path d="M0 -85V-108" fill="none" stroke="#38465B" stroke-width="3.6" opacity="1" transform="rotate(324)"/>
+<path d="M0 -85V-100" fill="none" stroke="#38465B" stroke-width="2.8" opacity="1" transform="rotate(327.6)"/>
+<path d="M0 -85V-100" fill="none" stroke="#38465B" stroke-width="2.8" opacity="1" transform="rotate(331.2)"/>
+<path d="M0 -85V-100" fill="none" stroke="#38465B" stroke-width="2.8" opacity="1" transform="rotate(334.8)"/>
+<path d="M0 -85V-100" fill="none" stroke="#38465B" stroke-width="2.8" opacity="1" transform="rotate(338.4)"/>
+<path d="M0 -85V-108" fill="none" stroke="#38465B" stroke-width="3.6" opacity="1" transform="rotate(342)"/>
+<path d="M0 -85V-100" fill="none" stroke="#38465B" stroke-width="2.8" opacity="1" transform="rotate(345.6)"/>
+<path d="M0 -85V-100" fill="none" stroke="#38465B" stroke-width="2.8" opacity="1" transform="rotate(349.2)"/>
+<path d="M0 -85V-100" fill="none" stroke="#38465B" stroke-width="2.8" opacity="1" transform="rotate(352.8)"/>
+<path d="M0 -85V-100" fill="none" stroke="#38465B" stroke-width="2.8" opacity="1" transform="rotate(356.4)"/>
+<text x="-12" y="18" font-family="Inter,Arial,'Pretendard','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="65" font-weight="500" fill="#FCF9F2" letter-spacing="-2" text-anchor="middle" >83</text>
+<text x="39" y="17" font-family="Inter,Arial,'Pretendard','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="23" font-weight="600" fill="#B3C3FF" letter-spacing="-0.5" text-anchor="middle" >%</text>
+</g>
+<text x="980" y="461" font-family="Inter,Arial,'Pretendard','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="28" font-weight="650" fill="#B3C3FF" letter-spacing="-1" text-anchor="middle" >Worker B</text>
+<text x="980" y="499" font-family="Inter,Arial,'Pretendard','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="23" font-weight="500" fill="#FCF9F2" letter-spacing="-0.8" text-anchor="middle" >Consider rotation after this step</text>
+<text x="600" y="549" font-family="Inter,Arial,'Pretendard','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="20" font-weight="450" fill="#BDC9D7" letter-spacing="-0.4" text-anchor="middle" >Illustrative readings   /   Each percentage uses the worker’s own context limit.</text>
+</svg>
