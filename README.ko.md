@@ -1,6 +1,6 @@
 ![CoreChestra — Core + Orchestra · Multi-Agent Orchestration for Codex](docs/images/corechestra.png)
 
-**한국어** · [English](README.md)　｜　[사용 전후](#같은-프로젝트를-두-가지-방식으로-맡기면) · [팀 구성](#요청-한-줄로-팀을-꾸리는-과정) · [설치](#빠른-시작) · [모델 선택](#모델과-검증-강도) · [컨텍스트](#컨텍스트와-인수인계)
+**한국어** · [English](README.md)　｜　[사용 전후](#같은-프로젝트를-두-가지-방식으로-맡기면) · [팀 구성](#요청-한-줄로-팀을-꾸리는-과정) · [설치](#빠른-시작) · [모델 선택](#모델과-검증-강도) · [컨텍스트](#컨텍스트와-인수인계) · [개인정보](#로컬-기록과-개인정보)
 
 # CoreChestra
 
@@ -120,24 +120,61 @@ GPU 없는 노트북에서 인터넷 없이 한국어 회의를 화자별로 정
 
 ## 빠른 시작
 
-1. [`skills/corechestra`](skills/corechestra) 폴더 전체를 프로젝트의 `.agents/skills/` 아래에 복사합니다.
-2. `.agents/skills/corechestra/SKILL.md`가 있는지 확인합니다.
-3. Codex에서 `$corechestra` 뒤에 목표와 제약 조건을 적습니다. [위 예시](#같은-프로젝트를-두-가지-방식으로-맡기면)의 사용 후 문구를 그대로 써도 됩니다.
+**CoreChestra v0.2.1**은 프로젝트별로 설치할 수 있습니다. GitHub **Releases**에서 설치용 `CoreChestra-v0.2.1.zip`을 받으세요. 자동 생성되는 소스 ZIP은 폴더 구조가 다릅니다. 릴리스 파일이 없으면 아래 수동 설치 방법을 사용하세요.
 
-<details>
-<summary>선택 기능 · 로컬 컨텍스트 모니터 실행하기</summary>
-
-Python 3.10 이상과 호환되는 로컬 Codex 기록이 필요합니다. `CODEX_THREAD_ID`가 설정된 Codex 셸에서 프로젝트 설치 경로를 기준으로 실행합니다.
+**처음 설치할 때** 프로젝트 루트에서 다음 명령을 실행합니다. ZIP 경로는 실제 다운로드 위치로 바꾸세요. 이미 `.agents/skills/corechestra/`가 있으면 먼저 아래 업데이트 절차를 따르세요. 압축을 풀면 같은 이름의 파일을 덮어쓸 수 있습니다.
 
 ```sh
-python -B .agents/skills/corechestra/scripts/context_monitor.py
+python -m zipfile -e "CoreChestra-v0.2.1.zip" ".agents/skills"
 ```
 
-이 저장소에서 직접 실행할 때는 경로 앞의 `.agents/`를 뺍니다. 기본 명령은 현재 세션만 조회합니다. `--tree`를 붙이면 이미 작업을 마친 하위 에이전트의 로그까지 조회합니다.
+1. `.agents/skills/corechestra/SKILL.md`가 있는지 확인합니다. Python 대신 압축 도구로 ZIP 안의 `corechestra` 폴더를 `.agents/skills/`에 넣어도 됩니다. 소스에서 설치할 때는 [스킬 폴더](skills/corechestra)를 통째로 복사합니다.
+2. 해당 프로젝트에서 새 Codex 세션을 열고 `$corechestra`를 선택합니다. 목록에 나타나지 않으면 설치 위치를 확인하고 Codex를 다시 시작합니다.
+3. `$corechestra 이 프로젝트의 테스트 방법을 찾아서 실행 순서만 정리해 줘.`처럼 요청합니다. [복잡한 작업 예시](#같은-프로젝트를-두-가지-방식으로-맡기면)도 참고하세요.
 
-- 마지막 호출의 토큰 수를 해당 호출의 한도로 나눈 추정치입니다. 계정 사용 한도나 요금과 다르며, 유효한 측정값이 없으면 미측정으로 둡니다. 진행 중인 작업은 마지막 기록 이후의 사용량이 빠질 수 있습니다.
-- 모니터는 로컬 DB와 대화가 포함될 수 있는 로그 끝부분을 읽습니다. 익명 번호와 상태·사용량만 출력하며, 외부 전송이나 보고서 저장은 하지 않습니다.
-- 요청 시 한 번 실행됩니다. 직접 작업자를 중단하거나 세션을 생성하지 않습니다. 조회할 수 없다면 작업 규모와 진행 상태로 판단합니다.
+<details>
+<summary>다운로드 확인 · 업데이트 · 이전 버전에서 전환 · 제거</summary>
+
+- **무결성 확인** — 압축 해제 전 아래 명령의 출력이 같은 릴리스의 `CoreChestra-v0.2.1.zip.sha256` 안에 있는 값과 일치하는지 확인합니다.
+- **업데이트** — 사용 중인 작업을 마치고 기존 `corechestra` 폴더를 저장소와 스킬 검색 경로 밖에 백업용으로 옮깁니다. 새 버전의 ZIP 파일명으로 설치 명령을 다시 실행합니다. 문제가 생기면 새 폴더를 옮기고 백업을 복원합니다.
+- **v0.2.0 이하** — 기존 `agent-orchestration` 폴더도 같은 방식으로 안전하게 옮깁니다. 직접 작성한 지침의 `$agent-orchestration`을 `$corechestra`로 바꾸고 새 세션에서 확인합니다. 이전 태그는 기존 이름을 유지합니다.
+- **제거** — 해당 프로젝트의 `.agents/skills/corechestra/`만 검색 경로 밖으로 옮긴 뒤 직접 추가한 호출 지침을 지웁니다. 필요한 파일을 확인한 뒤 옮긴 폴더를 삭제합니다. 개인 인수인계 문서와 Codex 기록은 별도로 남습니다.
+
+```sh
+python -c "import hashlib,pathlib; print(hashlib.sha256(pathlib.Path('CoreChestra-v0.2.1.zip').read_bytes()).hexdigest())"
+```
+
+</details>
+
+## 호환성
+
+| 기능 | 필요한 환경과 동작 범위 |
+| --- | --- |
+| 기본 작업 계획·인수인계 | [프로젝트 스킬](https://learn.chatgpt.com/docs/build-skills)을 지원하는 Codex 환경. 수동 설치와 기본 지침에는 Python이 필요 없습니다. 읽기 전용이면 인수인계는 답변으로만 남깁니다. |
+| 에이전트·모델·세션 | 호스트가 허용한 기능만 사용합니다. 위임을 지원하지 않으면 총괄이 직접 진행하고 독립 검토가 불가능했음을 밝힙니다. 새 세션 생성과 지시에는 별도 권한이 필요합니다. |
+| 선택형 컨텍스트 측정 | Python 3.10 이상과 표준 `sqlite3`, 호환되는 로컬 Codex 기록이 필요합니다. 원격 환경에서 로컬 기록을 볼 수 없거나 구조가 다르면 정성적으로 판단합니다. |
+| 검증 범위 | Windows와 Python 3.12에서 압축 설치와 합성 데이터 테스트를 확인했습니다. macOS·Linux, 다른 Python 버전 및 모든 Codex 버전에서의 동작은 검증하지 않았습니다. |
+
+## 로컬 기록과 개인정보
+
+**기본값은 조회 안 함입니다.** 설치하거나 `$corechestra`를 호출하는 것만으로 기록 조회에 동의한 것으로 간주하지 않습니다. 명시적으로 허용하지 않으면 작업 규모와 진행 상황으로 인수인계 시점을 판단합니다.
+
+- **허용 범위** — 기본은 명시적으로 허용한 대상의 1회 조회입니다. 현재 세션, 지정한 작업자, 완료된 작업자를 포함한 전체 하위 트리를 구분합니다. 더 넓은 범위나 반복 조회에는 해당 범위와 기간을 허용해야 합니다. 언제든 철회할 수 있습니다.
+- **읽는 정보** — 로컬 `state_5.sqlite`를 읽기 전용으로 열고 선택한 세션마다 대화가 포함될 수 있는 JSONL 로그의 끝부분을 최대 4 MiB 읽습니다. `--agent`는 대상 식별을 위해 하위 트리의 ID와 연결 관계를 조회하고 DB 안에서 작업자 경로를 대조합니다. 일치하는 작업자가 한 명일 때만 그 로그의 경로와 내용을 읽습니다. 내부 저장 형식은 바뀔 수 있습니다.
+- **출력** — 익명 번호, 상태, 시각, 토큰 사용량, 권장 조치가 포함됩니다. 원문·이름·경로·실제 ID는 출력하지 않습니다. 스크립트는 네트워크로 전송하거나 보고서를 저장하지 않습니다. 에이전트가 실행하면 요약 결과가 작업 맥락에 들어갈 수 있습니다.
+
+<details>
+<summary>동의한 범위에서 한 번 측정하기</summary>
+
+`CODEX_THREAD_ID`가 설정된 Codex 셸에서 프로젝트 루트를 기준으로 실행합니다. 아래 명령은 **현재 세션만** 조회합니다.
+
+```sh
+python -B .agents/skills/corechestra/scripts/context_monitor.py --allow-local-logs
+```
+
+`--allow-local-logs`는 호출마다 필요합니다. 없으면 DB와 로그를 열기 전에 `consent_required`로 종료합니다. 이 옵션은 호출 의사를 표시하며 승인자를 인증하지 않습니다. 원하는 작업자만 조회하려면 `--agent`와 정확한 작업자 경로를, 전체 하위 트리도 허용했다면 `--tree`를 추가합니다.
+
+마지막 호출의 토큰 수를 해당 호출의 한도로 나눈 추정치입니다. 최근 기록이 누락될 수 있으며 계정 사용 한도나 요금과 다릅니다. 측정이 불가능하면 미측정으로 둡니다. 자동으로 세션을 만들거나 작업자를 중단하지 않습니다.
 
 [측정 기준과 한계](skills/corechestra/references/monitoring.md)
 
@@ -145,6 +182,6 @@ python -B .agents/skills/corechestra/scripts/context_monitor.py
 
 ---
 
-**v0.2.0 · 미리보기**　[스킬 지침](skills/corechestra/SKILL.md) · [설치 위치 안내](https://learn.chatgpt.com/docs/build-skills) · [합성 데이터 테스트](tests/test_context_monitor.py)
+**v0.2.1**　[MIT 라이선스](LICENSE) · [변경 내역](CHANGELOG.md) · [스킬 지침](skills/corechestra/SKILL.md) · [합성 데이터 테스트](tests/test_context_monitor.py)
 
-저장소 루트에서 `python -B -m unittest discover -s tests -v`로 테스트합니다. 새 배포 파일을 추가할 때는 [허용 목록](.gitignore)과 커밋할 변경 사항을 확인하세요.
+저장소 루트에서 `python -B -m unittest discover -s tests -v`로 테스트합니다. 배포 파일은 `python -B tools/build_release.py`로 생성합니다. 새 파일을 추가할 때는 [허용 목록](.gitignore)을 확인하세요.

@@ -2,11 +2,11 @@
 
 ## Save before context becomes scarce
 
-When scope grows, debugging repeats or a large trace is about to enter the conversation, ask whether a fresh worker could resume from the current artifacts. If key decisions would be lost, checkpoint before continuing. When available, use a [context snapshot](monitoring.md) to help time the checkpoint. If metrics are missing, rely on work size, repeated failures and whether a fresh worker could resume.
+When scope grows, debugging repeats or a large trace is about to enter the conversation, ask whether a fresh worker could resume from the current artifacts. If key decisions would be lost, checkpoint before continuing. With explicit user permission for the selected local logs, use a [context snapshot](monitoring.md) to help time the checkpoint. If metrics are missing, rely on work size, repeated failures and whether a fresh worker could resume.
 
 Use [the blank handoff](../assets/HANDOFF.template.md) to create a private working copy outside version control or in an approved ignored location. Keep existing user notes intact. Give each workstream its own file and writer. Never put live handoffs into the installed skill. Exclude credentials, personal details, chat transcripts and raw logs.
 
-Refresh the current snapshot after meaningful decisions, milestones, failed approaches, scope changes and before transfer. Replace stale status. Point to evidence instead of copying it. Keep confirmed decisions separate from assumptions.
+Refresh the private handoff note after meaningful decisions, milestones, failed approaches, scope changes and before transfer. Replace stale status. Point to evidence instead of copying it. Keep confirmed decisions separate from assumptions.
 
 ## Choose the smallest transfer
 

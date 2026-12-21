@@ -2,11 +2,17 @@
 *
 !/.gitignore
 !/.gitattributes
+!/LICENSE
+!/CHANGELOG.md
+!/tools/
+!/tools/build_release.py
+!/tests/test_release.py
 !/README.md
 !/README.ko.md
 !/skills/
 !/skills/corechestra/
 !/skills/corechestra/SKILL.md
+!/skills/corechestra/LICENSE
 !/skills/corechestra/agents/
 !/skills/corechestra/agents/openai.yaml
 !/skills/corechestra/references/

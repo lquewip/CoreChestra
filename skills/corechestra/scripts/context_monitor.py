@@ -130,7 +130,7 @@ def snapshot(path, lead):
     return row
 
 
-def threads(db, root, tree):
+def threads(db, root, tree, agent):
     """Bound the walk to the selected thread and its verified descendants."""
     pending = [(root, "1")]
     seen = set()
@@ -141,16 +141,24 @@ def threads(db, root, tree):
         if len(seen) >= MAX_NODES:
             raise ValueError("tree_limit")
         seen.add(uid)
-        item = db.execute("SELECT agent_path, rollout_path FROM threads WHERE id=?", (uid,)).fetchone()
+        # Match in SQLite. Do not fetch paths for unrelated workers.
+        item = db.execute(
+            "SELECT COALESCE(agent_path, '') = '', agent_path = ? COLLATE BINARY "
+            "FROM threads WHERE id=?", (agent, uid)).fetchone()
         if not item:
             raise ValueError("missing_thread")
-        children = db.execute(
-            "SELECT child_thread_id FROM thread_spawn_edges WHERE parent_thread_id=? "
-            "ORDER BY child_thread_id LIMIT ?", (uid, MAX_NODES + 1)).fetchall()
-        if tree:
+        if tree or agent is not None:
+            children = db.execute(
+                "SELECT child_thread_id FROM thread_spawn_edges WHERE parent_thread_id=? "
+                "ORDER BY child_thread_id LIMIT ?", (uid, MAX_NODES + 1)).fetchall()
             pending.extend((child, f"{label}.{i}") for i, (child,) in enumerate(children, 1))
-        lead = not item[0] or bool(children)
-        yield label, item[0], item[1], lead
+            has_children = bool(children)
+        else:
+            has_children = db.execute(
+                "SELECT 1 FROM thread_spawn_edges WHERE parent_thread_id=? LIMIT 1",
+                (uid,)).fetchone() is not None
+        if agent is None or item[1]:
+            yield label, uid, bool(item[0]) or has_children
 
 
 def collect(home, root, tree=False, agent=None):
@@ -168,13 +176,15 @@ def collect(home, root, tree=False, agent=None):
     with closing(sqlite3.connect(file.as_uri() + "?mode=ro", uri=True, timeout=1)) as db:
         db.execute("PRAGMA query_only=ON")
         db.execute("BEGIN")
-        nodes = list(threads(db, root, tree or bool(agent)))
-    if agent:
-        nodes = [node for node in nodes if node[1] == agent]
-        if len(nodes) != 1:
+        selected = list(threads(db, root, tree, agent))
+        if agent is not None and len(selected) != 1:
             raise ValueError("agent_not_unique_or_missing")
+        nodes = []
+        for label, uid, lead in selected:
+            source = db.execute("SELECT rollout_path FROM threads WHERE id=?", (uid,)).fetchone()[0]
+            nodes.append((label, source, lead))
     rows = []
-    for label, _, source, lead in nodes:
+    for label, source, lead in nodes:
         try:
             if not isinstance(source, str):
                 raise ValueError
@@ -193,12 +203,18 @@ def collect(home, root, tree=False, agent=None):
 
 def main():
     parser = SafeParser(description=__doc__, allow_abbrev=False, prog="context_monitor.py")
+    parser.add_argument("--allow-local-logs", action="store_true",
+                        help="Allow one local database and log read for the selected scope. "
+                             "Logs can contain conversations. Requires explicit user permission.")
     parser.add_argument("--thread", default=os.environ.get("CODEX_THREAD_ID"),
                         help="Authorized root thread ID. Defaults to CODEX_THREAD_ID.")
     group = parser.add_mutually_exclusive_group()
     group.add_argument("--tree", action="store_true", help="Include descendants, even completed ones")
     group.add_argument("--agent", help="Select one exact agent path inside this tree")
     args = parser.parse_args()
+    if not args.allow_local_logs:
+        print(json.dumps(dict(error="consent_required", action="check_manually")))
+        return 2
     try:
         home = Path(os.environ.get("CODEX_HOME") or Path.home() / ".codex")
         rows = collect(home, args.thread, args.tree, args.agent)
@@ -208,7 +224,7 @@ def main():
         reason = str(exc) if isinstance(exc, ValueError) and str(exc) in allowed else "unavailable"
         print(json.dumps(dict(error=reason, action="check_manually")))
         return 2
-    print(json.dumps({"version": "0.2.0", "nodes": rows}, separators=(",", ":")))
+    print(json.dumps({"version": "0.2.1", "nodes": rows}, separators=(",", ":")))
     return 0 if all(r["used"] is not None for r in rows) else 1
 
 

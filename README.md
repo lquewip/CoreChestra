@@ -1,6 +1,6 @@
 ![CoreChestra — Core + Orchestra · Multi-Agent Orchestration for Codex](docs/images/corechestra.png)
 
-**English** · [한국어](README.ko.md)　｜　[Before and after](#one-project-and-two-prompts) · [Team setup](#how-corechestra-builds-a-team) · [Quick start](#quick-start) · [Models](#models-and-review-depth) · [Context](#context-and-handoffs)
+**English** · [한국어](README.ko.md)　｜　[Before and after](#one-project-and-two-prompts) · [Team setup](#how-corechestra-builds-a-team) · [Quick start](#quick-start) · [Models](#models-and-review-depth) · [Context](#context-and-handoffs) · [Privacy](#local-records-and-privacy)
 
 # CoreChestra
 
@@ -124,24 +124,61 @@ For read-only work, keep the handoff in the reply. The next worker checks the fi
 
 ## Quick start
 
-1. Copy the entire [`skills/corechestra`](skills/corechestra) folder into your project’s `.agents/skills/` directory.
-2. Check that `.agents/skills/corechestra/SKILL.md` exists.
-3. In Codex, type `$corechestra` followed by your goal and constraints. Try the shorter [example above](#one-project-and-two-prompts).
+Download **CoreChestra-v0.2.1.zip** from GitHub **Releases**. The automatically generated source archive has a different layout. If the release asset is unavailable, use the manual installation below.
 
-<details>
-<summary>Optional · Run the local context monitor</summary>
-
-Use Python 3.10+ and a compatible local Codex installation. From the project root, run the following in a Codex shell with `CODEX_THREAD_ID` set.
+For a **new installation**, run this command from your project root, replacing the ZIP path with its actual location. If `.agents/skills/corechestra/` already exists, follow the update instructions first. Extraction can overwrite matching files.
 
 ```sh
-python -B .agents/skills/corechestra/scripts/context_monitor.py
+python -m zipfile -e "CoreChestra-v0.2.1.zip" ".agents/skills"
 ```
 
-When running from the distribution repository, drop the `.agents/` prefix. The default command inspects only the current thread. Add `--tree` to include descendants, even workers that have already finished.
+1. Verify that `.agents/skills/corechestra/SKILL.md` exists. Without Python, extract the archive’s `corechestra` folder into `.agents/skills/`. From source, copy the entire [skill directory](skills/corechestra) there instead.
+2. Open a new Codex session in the project and select `$corechestra`. If it is missing, check the folder layout and restart Codex.
+3. Try `$corechestra Find this project’s test instructions and list the steps in order.` See the [larger example](#one-project-and-two-prompts) for a multi-stage task.
 
-- The estimate divides the last reported call’s tokens by its context limit. Account quotas and billing are separate. Missing data stays unknown. Activity since the last sample may be absent during a running turn.
-- The monitor reads a local database and bounded log tails that may contain conversations. Output is limited to anonymous node numbers, status and usage metadata. It makes no network requests and saves no report.
-- Each invocation takes one snapshot. It never stops workers or creates sessions. If measurement is unavailable, use the scope and progress of the work to decide.
+<details>
+<summary>Verify the download, update, migrate or uninstall</summary>
+
+- **Verify** — Before extracting, compare the command output below with the value in `CoreChestra-v0.2.1.zip.sha256` from the same release.
+- **Update** — Finish active tasks and move the existing `corechestra` directory to a safe backup location outside the repository and skill search paths. Repeat the install command with the new ZIP filename. To roll back, move the new directory aside and restore the backup.
+- **From v0.2.0 or earlier** — Move the old `agent-orchestration` directory aside too. Replace `$agent-orchestration` with `$corechestra` in instructions you maintain and check a new session. Historical tags retain the old name.
+- **Uninstall** — Move only this project’s `.agents/skills/corechestra/` out of the search path and remove any invocation instructions you added. Delete the moved folder after checking for custom files. Private handoffs and Codex history remain separate.
+
+```sh
+python -c "import hashlib,pathlib; print(hashlib.sha256(pathlib.Path('CoreChestra-v0.2.1.zip').read_bytes()).hexdigest())"
+```
+
+</details>
+
+## Compatibility
+
+| Feature | Requirements and limits |
+| --- | --- |
+| Planning and handoffs | A Codex host with [project skills](https://learn.chatgpt.com/docs/build-skills). Manual installation and core instructions work without Python. In read-only work the handoff stays in the reply. |
+| Agents, models and sessions | Capabilities depend on the host. If delegation is unavailable, the lead works directly and discloses any missing independent review. Creating or directing another session needs explicit permission. |
+| Optional context estimates | Python 3.10+ with standard-library `sqlite3` and compatible local Codex records. Use qualitative signals if remote execution or a different storage layout prevents measurement. |
+| Tested scope | ZIP installation and synthetic tests on Windows with Python 3.12. macOS, Linux, other Python versions and compatibility across Codex releases remain unverified. |
+
+## Local records and privacy
+
+**Local monitoring is off by default.** Installing or invoking `$corechestra` grants no permission to read records. Without explicit consent, use the size and progress of the work to plan a handoff.
+
+- **Scope** — Consent covers one snapshot of the approved target by default. Distinguish the current session, a named worker and the full subtree including finished workers. Broader or repeated access requires permission for that scope and duration. You can withdraw it at any time.
+- **Inputs** — The monitor opens local `state_5.sqlite` in read-only mode and reads up to the last 4 MiB of each selected JSONL log. Logs may contain conversations. To locate one worker, `--agent` traverses subtree IDs and relationships and compares worker paths inside SQLite. It retrieves the log path and reads the log only for a unique match. The storage layout can change.
+- **Output** — Anonymous node numbers, status, timestamp, token counts and recommendations. The script omits raw text, names, paths and actual IDs. It makes no network requests and saves no report. When an agent runs it, the summary may enter its working context.
+
+<details>
+<summary>Take one authorized snapshot</summary>
+
+From the project root, use a Codex shell with `CODEX_THREAD_ID` set. This command selects **only the current session**.
+
+```sh
+python -B .agents/skills/corechestra/scripts/context_monitor.py --allow-local-logs
+```
+
+Every call needs `--allow-local-logs`. Without it, the CLI returns `consent_required` before opening the database or logs. The flag signals intent and cannot authenticate who gave permission. Use `--agent` with an exact worker path for one authorized worker, or add `--tree` only with permission for the entire subtree.
+
+The estimate divides the last call’s tokens by its context limit. Recent activity can be missing. Account quotas and billing are separate. Missing data stays unknown. The monitor never creates sessions or stops workers.
 
 [Thresholds and limitations](skills/corechestra/references/monitoring.md)
 
@@ -149,6 +186,6 @@ When running from the distribution repository, drop the `.agents/` prefix. The d
 
 ---
 
-**v0.2.0 · Preview**　[Skill instructions](skills/corechestra/SKILL.md) · [Installation scopes](https://learn.chatgpt.com/docs/build-skills) · [Synthetic tests](tests/test_context_monitor.py)
+**v0.2.1**　[MIT license](LICENSE) · [Changelog](CHANGELOG.md) · [Skill instructions](skills/corechestra/SKILL.md) · [Synthetic tests](tests/test_context_monitor.py)
 
-Run `python -B -m unittest discover -s tests -v` from the repository root. Review the [allowlist](.gitignore) and staged diff before adding distribution files.
+From the repository root, run `python -B -m unittest discover -s tests -v` to test and `python -B tools/build_release.py` to build the release assets. Review the [allowlist](.gitignore) before adding files.

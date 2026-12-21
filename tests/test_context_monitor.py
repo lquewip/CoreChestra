@@ -8,6 +8,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 SCRIPT = Path(__file__).resolve().parents[1] / "skills/corechestra/scripts/context_monitor.py"
 spec = importlib.util.spec_from_file_location("monitor", SCRIPT)
@@ -53,7 +54,9 @@ class SnapshotTests(unittest.TestCase):
             ])
         db.close()
 
-    def cli(self, *args, root="main", status=0):
+    def cli(self, *args, root="main", status=0, consent=True):
+        if consent:
+            args = ("--allow-local-logs", *args)
         result = subprocess.run([sys.executable, "-B", str(SCRIPT), *args],
                                 env=dict(os.environ, CODEX_HOME=str(self.home), CODEX_THREAD_ID=root),
                                 capture_output=True, text=True, timeout=8)
@@ -63,6 +66,20 @@ class SnapshotTests(unittest.TestCase):
                        "9999999", "sessions", self.home.name):
             self.assertNotIn(canary, result.stdout)
         return json.loads(result.stdout)
+
+    def test_consent_precedes_all_local_access(self):
+        for flags in [(), ("--tree",), ("--thread", "other"), ("--agent", "/root/manager")]:
+            with self.subTest(flags=flags):
+                self.assertEqual(self.cli(*flags, status=2, consent=False),
+                                 {"error": "consent_required", "action": "check_manually"})
+                with patch.object(sys, "argv", ["monitor", *flags]), patch.object(
+                        monitor, "collect", side_effect=AssertionError("unexpected access")), patch("builtins.print"):
+                    self.assertEqual(monitor.main(), 2)
+
+    def test_consent_is_not_persistent(self):
+        self.assertEqual(self.cli()["version"], "0.2.1")
+        self.assertEqual(self.cli(consent=False, status=2)["error"], "consent_required")
+        self.assertEqual(self.cli("--allow-local", consent=False, status=2)["error"], "invalid_arguments")
 
     def test_worker_context_and_nested_scope(self):
         full = self.cli("--tree")["nodes"]
@@ -74,6 +91,23 @@ class SnapshotTests(unittest.TestCase):
         self.assertEqual(len(self.cli("--tree", root="mid")["nodes"]), 2)
         self.assertEqual(len(self.cli()["nodes"]), 1)
         self.cli("--agent", "/root/unrelated", status=2)
+
+    def test_agent_resolves_only_the_unique_target_log_path(self):
+        # SQLite will raise an integer overflow if any other log path is requested.
+        db = sqlite3.connect(self.db)
+        self.addCleanup(db.close)
+        db.executescript("""
+            ALTER TABLE threads RENAME TO source_threads;
+            CREATE VIEW threads AS
+              SELECT id, agent_path, CASE WHEN id='leaf' THEN rollout_path
+                ELSE abs(-9223372036854775808) END AS rollout_path FROM source_threads;
+        """)
+        target = "/root/manager/private-label"
+        self.assertEqual(self.cli("--agent", target)["nodes"][0]["percent"], 90)
+        with db:
+            db.execute("UPDATE source_threads SET agent_path=? WHERE id='mid'", (target,))
+        self.assertEqual(self.cli("--agent", target, status=2)["error"],
+                         "agent_not_unique_or_missing")
 
     def test_boundaries_and_rounding(self):
         for threshold, action, previous in [(50, "prepare_handoff", "continue"),
