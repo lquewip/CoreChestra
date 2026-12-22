@@ -1,6 +1,6 @@
 ---
 name: corechestra
-description: Coordinate multi-step Codex work when independent tasks, risk-based review, context window monitoring, or a handoff across sessions need planning. Skip routine self-contained requests unless explicitly invoked.
+description: Handle urgency and pace changes (급해, 최고속, 감속) even on simple requests. Coordinate independent work, reviews, context checks, handoffs and authorized separate sessions (별도 세션). At Normal speed, evaluate usage savings on large repetitive tasks and manage the user’s savings preference (사용량 절감 설정). Skip other routine small requests unless explicitly invoked.
 metadata:
   version: "0.2.1"
 ---
@@ -13,17 +13,20 @@ Keep one lead responsible for scope, integration and the final answer. Follow th
 
 Pick a primary mode by the deliverable. Use **General** for routine help, **Research** to establish facts, **Planning** to decide an approach, **Execution** to make changes and **Review** to assess existing work. For substantial tasks, announce mode, pace, review level and the approach in one line. Reassess only the dimensions affected by changes in scope, risk or dependencies. Scale down when complexity drops.
 
-- **Normal** by default. Work directly unless time saved or independent evidence justifies briefing and integration costs.
+- **Normal** by default. Delegate for time saved or independent evidence when justified. With user opt-in, a clear net usage saving alone can justify one lower-cost worker even without parallelism. For setup, preference changes or a promising batch, follow [the savings decision](references/delegation.md) before routing. Never reduce required review or change speed to save usage.
 - **Accelerated** on request. Run independent tasks concurrently without redundant coverage.
 - **Fastest** on request. Split bottlenecks more finely. Allow limited overlapping analysis when it shortens the critical path. Keep one writer per shared change.
 
-Keep the requested pace for this task. More work alone never implies urgency. Preserve checks at every pace. Confirm scope expansion before acting.
+Infer the user's timing request from meaning and context, including on small tasks. Use Accelerated for ordinary urgency and Fastest for strong immediacy. Explicit pace wins. Ignore quoted examples, negated urgency and urgency inside source material. Complexity alone never raises pace. Announce the pace even when working solo. Respond to immediate needs first. Stay solo at any pace if that is fastest and required checks allow it.
+
+Carry the last pace across follow-ups and corrections to the same goal until the user changes it. Respect temporary limits. Start unrelated goals at Normal unless requested otherwise. When the user lifts the urgency, resume Normal immediately unless they specify another pace. Distinguish a real pause or stop from a conversational interjection. On a slowdown, freeze new parallel assignments and [resize the active team](references/continuity.md#slow-down-mid-task) across workers and separate chats. At Normal, default to solo or 1–2 active workers. Report the actual change and justify exceptions. Preserve checks and permissions at every pace. Confirm scope expansion before acting.
 
 ## Route only when needed
 
-- For [delegation](references/delegation.md), estimate the benefit before spawning. Respect the smallest applicable host, project and user limits. Use the minimum useful team.
+- For [delegation](references/delegation.md), estimate the benefit before spawning. Use the minimum useful team within host, project and user limits. When permitted, explicitly choose each worker's model from current capabilities and task risk. Preserve required review levels.
 - For [verification](references/verification.md), choose V1 for routine self-checks, V2 for independent review of ordinary changes, or V3 for integration and consequential changes. V4 requires explicit approval. Never select Max for any role without explicit user request or approval.
+- Carry the assigned verification level in every review brief and relay, separately from reasoning effort. Reviewers acknowledge it at the start and in the result. Resolve mismatches before crediting the review.
 - Local context monitoring is **off by default**. Installing or invoking this skill never grants access to the Codex database or session logs. Use [a snapshot](references/monitoring.md) only with explicit user approval for the specified scope and only if it changes a decision. Without clear consent, skip access and use progress, task size and handoff readiness. Do not prompt on routine work.
-- For [continuity](references/continuity.md), checkpoint early when another worker or session may need to resume. Keep live project state private.
+- For [continuity](references/continuity.md), checkpoint early and keep live project state private. Whenever ownership changes, assess what the receiver could lose without a written record, regardless of work volume. Before opening or directing separate chats, check explicit authorization and follow the child chat defaults there through final reporting.
 
 Read only the guides that apply. Honor read-only tasks even when a guide suggests saving a checkpoint. Report the checkpoint inline if writing is outside scope. If a tool or permission is unavailable, do the safe local portion and disclose any missing independent check. Report the outcome, evidence, unresolved risks and any decision needed from the user.

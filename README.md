@@ -68,6 +68,8 @@ Suppose engine trials, app development and release testing each need a sustained
 
 Opening or directing separate sessions requires **explicit permission and host support**. Work that fits in one session stays there. Resource manager 03 joins only when frequent handoffs or reassignments make coordination expensive for the lead.
 
+New child chats start with a role tag, such as `[CC-Lead] Audio features`, `[CC-Research] Engine comparison` or `[CC-Test] Long playback`. The user-authorized lead relays instructions across chats. Where supported, it marks checked results read and leaves items needing your attention untouched. It aims to wrap up in the lead chat. The app controls sidebar order.
+
 ### How CoreChestra separates fixes from independent review
 
 Follow **13 → 06 → 10 → 13** from the chart. QA reproduces a problem, the speech team isolates the cause, the app team changes the player, and QA checks the fix on fresh recordings.
@@ -89,9 +91,32 @@ Follow **13 → 06 → 10 → 13** from the chart. QA reproduces a problem, the 
 | Is there a lot of ground to cover? | Divide independent areas among reviewers. Keep a tightly coupled problem together. |
 | What happens if the change is wrong? | Prioritize independent checks and integration tests. Max requires an explicit request or approval. |
 
-The default pace is **Normal**. Faster modes apply only when requested for the current task. **Accelerated** runs independent tasks in parallel without duplicating coverage. **Fastest** allows limited overlap when that saves time. Ownership and acceptance checks stay in place at every pace.
+### Model choices from an audio processing project
 
-Model choices depend on host capabilities and permissions. The skill guides assignment and review. It cannot switch the lead’s model mid-response.
+We gave CoreChestra three tasks in a simulated audio project without specifying models or reasoning effort. The main chat applied CoreChestra’s choices. We confirmed that all three child chats showed the proposed model and effort settings.
+
+![Audio file selection used GPT-6 Luna at Low, batch function implementation used GPT-6.2 Sol at Medium, and queue recovery review used GPT-6.3 Astra at Extra High.](docs/images/model-example.svg)
+
+**No need to pick a model for every task.** Each time CoreChestra delegates, it weighs the task’s complexity against the strengths of the available models and selects a model and reasoning effort for each worker.
+
+### Adjusting the pace
+
+New tasks start at **Normal**. “I'm in a hurry” can select **Accelerated**, and “I need this right now” can select **Fastest**. The lead keeps that pace across follow-ups to the same goal. Accelerated avoids duplicate work. Fastest allows limited overlap when it saves time. Either can stay solo.
+
+“No rush anymore” returns to Normal. The lead preserves completed work and review standards. It normally resumes alone or with one or two active workers across chats and explains any temporary excess. When ownership changes, consider whether the receiver could resume without the old chat. If essential details such as a safe restart point or an exception could be lost, create a private temporary handoff and remove it after confirmation. Use an inline summary when the work is easy to resume or access is read-only.
+
+### Saving usage at Normal speed
+
+**In development.** With this option enabled, the lead can delegate to one lower-cost worker when there is a clear expected reduction in total usage, even without a speedup. Review standards stay the same.
+
+For example, a worker could classify hundreds of comments using a fixed rubric and flag exceptions. The lead can count files with a local command or handle a task that would require rereading every source to verify the result. The [delegation criteria](skills/corechestra/references/delegation.md) account for briefing, copied context, execution, integration, verification and rework.
+
+During setup or the first promising task, choose **Save on**, **Save off**, **This task only** or **Later**. Until you opt in, savings alone cannot trigger delegation. Only choices you ask to save go into your user-level `AGENTS.md`. Turning savings off keeps required independent reviews in place.
+
+- `$corechestra Show my usage savings preference.`
+- `$corechestra Always enable usage savings at Normal speed.`
+- `$corechestra Turn off savings for this task only.`
+- `$corechestra Reset my saved savings preference.`
 
 <details>
 <summary>See the four review levels</summary>
@@ -123,6 +148,37 @@ Before opening a long trace, ask **could another worker pick up the next check r
 For read-only work, keep the handoff in the reply. The next worker checks the files and pending changes before resuming. Keep the [blank template](skills/corechestra/assets/HANDOFF.template.md) in the repository. Store filled copies outside version control or in an approved ignored location.
 
 ## Quick start
+
+### Recommended setup
+
+For parallel work, we recommend a **limit of 24 concurrent subagents per Codex session**. The lead is excluded. **CoreChestra does not start 24 subagents for every request.** The lead can handle a small edit alone or bring in just one reviewer for an independent check.
+
+This setting is optional. Editing your user-level `config.toml` changes the default for other projects too. Use `AGENTS.md` to guide when to delegate and `config.toml` to set the concurrency limit.
+
+**1. Open the settings file.** In the Codex IDE extension, select the gear icon → **Codex Settings → Open config.toml**. To open the file yourself, use the default location for your system.
+
+| System | Default file location | How to open it |
+| --- | --- | --- |
+| Windows | `%USERPROFILE%\.codex\config.toml` | Press `Win + R`, enter `%USERPROFILE%\.codex` and press Enter. Open `config.toml` in Notepad. |
+| macOS | `~/.codex/config.toml` | In Finder, press `⌘ + Shift + G` and go to `~/.codex`. Open `config.toml` in a plain-text editor. |
+| Linux | `~/.codex/config.toml` | In your home folder, press `Ctrl + H` to show hidden files. Open `.codex`, then open `config.toml` in a text editor. |
+
+If you set `CODEX_HOME`, use that folder instead. Create the folder or file if missing. In Notepad, choose **Save As → Save as type → All files** and name the file `config.toml` to avoid adding `.txt`.
+
+**2. Search for `max_concurrent_threads_per_session` or its old name, `max_threads`.** Skip comments that start with `#`. Choose just one of the following.
+
+- **Limit already set?** Keep the name and change only the number to `24`. This also works for a line like `agents.max_threads = 6`.
+- **No limit, but `[agents]` exists?** Add only the second line directly under the existing `[agents]` heading.
+- **Neither exists?** Append both lines below to the end of the file.
+
+```toml
+[agents]
+max_concurrent_threads_per_session = 24
+```
+
+**3. Save and start a new Codex session.** To undo the change, remove the setting you added or restore the previous value. [Codex configuration basics](https://learn.chatgpt.com/docs/config-file/config-basic) · [Subagent settings](https://learn.chatgpt.com/docs/agent-configuration/subagents)
+
+### Install in a project
 
 Download **CoreChestra-v0.2.1.zip** from GitHub **Releases**. The automatically generated source archive has a different layout. If the release asset is unavailable, use the manual installation below.
 
