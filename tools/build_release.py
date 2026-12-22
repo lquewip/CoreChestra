@@ -6,7 +6,7 @@ from zipfile import ZipFile, ZipInfo
 
 ROOT = Path(__file__).resolve().parents[1]
 SKILL = ROOT / "skills" / "corechestra"
-VERSION = "0.2.1"
+VERSION = "0.3.0"
 FILES = (
     "LICENSE",
     "SKILL.md",

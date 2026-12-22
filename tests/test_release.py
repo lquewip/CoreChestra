@@ -11,7 +11,7 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 BUILD = ROOT / "tools" / "build_release.py"
-ARCHIVE = "CoreChestra-v0.2.1.zip"
+ARCHIVE = "CoreChestra-v0.3.0.zip"
 
 
 class ReleaseTests(unittest.TestCase):

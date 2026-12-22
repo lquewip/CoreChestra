@@ -1,16 +1,14 @@
 # Changelog
 
-## Unreleased
+## v0.3.0 — Adaptive delegation and review
 
-- Base temporary handoffs on what the next owner could lose if the source chat became unavailable.
-
-- Recognize urgency in natural language, keep pace across same-task follow-ups and preserve progress when slowing down or transferring ownership.
-- Reassess active workers across chats on slowdown and keep messaging with the authorized lead.
-
-- Prefix new child chats with `[CC-Role]`, mark reviewed results read when supported and prefer wrapping up in the lead chat.
-- Select worker models using current host capabilities, task risk and review requirements.
-
-- Added opt-in delegation at Normal speed when a lower-cost worker can reduce total usage after coordination, review and likely rework. Users can save a preference, override it for one task or reset it.
+- Match worker models and reasoning effort to the available capabilities, task risk and review requirements.
+- Carry verification levels through assignments, relays and retries. Reviewers confirm the level at the start and in their findings.
+- Recognize urgency across follow-ups. When urgency ends, preserve progress and reassess how many workers should continue.
+- Use a private temporary handoff when changing owners could lose essential state. Remove it after the receiver confirms the transfer.
+- Label new child chats with `[CC-Role]`, keep cross-chat control with the authorized lead and mark checked results read where supported.
+- Add optional usage savings at Normal speed. The lead considers delegation overhead, verification and rework before assigning a lower-cost worker.
+- Add English and Korean model selection examples and setup guidance for concurrent workers.
 
 ## v0.2.1 — CoreChestra
 

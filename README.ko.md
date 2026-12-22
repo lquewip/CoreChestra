@@ -176,12 +176,12 @@ max_concurrent_threads_per_session = 24
 
 ### 프로젝트에 설치하기
 
-**CoreChestra v0.2.1**은 프로젝트별로 설치할 수 있습니다. GitHub **Releases**에서 설치용 `CoreChestra-v0.2.1.zip`을 받으세요. 자동 생성되는 소스 ZIP은 폴더 구조가 다릅니다. 릴리스 파일이 없으면 아래 수동 설치 방법을 사용하세요.
+**CoreChestra v0.3.0**은 프로젝트별로 설치할 수 있습니다. [GitHub Releases](https://github.com/lquewip/CoreChestra/releases/tag/v0.3.0)에서 설치용 `CoreChestra-v0.3.0.zip`을 받으세요. 자동 생성되는 소스 ZIP은 폴더 구조가 다릅니다. 릴리스 파일이 없으면 아래 수동 설치 방법을 사용하세요.
 
 **처음 설치할 때** 프로젝트 루트에서 다음 명령을 실행합니다. ZIP 경로는 실제 다운로드 위치로 바꾸세요. 이미 `.agents/skills/corechestra/`가 있으면 먼저 아래 업데이트 절차를 따르세요. 압축을 풀면 같은 이름의 파일을 덮어쓸 수 있습니다.
 
 ```sh
-python -m zipfile -e "CoreChestra-v0.2.1.zip" ".agents/skills"
+python -m zipfile -e "CoreChestra-v0.3.0.zip" ".agents/skills"
 ```
 
 1. `.agents/skills/corechestra/SKILL.md`가 있는지 확인합니다. Python 대신 압축 도구로 ZIP 안의 `corechestra` 폴더를 `.agents/skills/`에 넣어도 됩니다. 소스에서 설치할 때는 [스킬 폴더](skills/corechestra)를 통째로 복사합니다.
@@ -191,13 +191,13 @@ python -m zipfile -e "CoreChestra-v0.2.1.zip" ".agents/skills"
 <details>
 <summary>다운로드 확인 · 업데이트 · 이전 버전에서 전환 · 제거</summary>
 
-- **무결성 확인** — 압축 해제 전 아래 명령의 출력이 같은 릴리스의 `CoreChestra-v0.2.1.zip.sha256` 안에 있는 값과 일치하는지 확인합니다.
+- **무결성 확인** — 압축 해제 전 아래 명령의 출력이 같은 릴리스의 `CoreChestra-v0.3.0.zip.sha256` 안에 있는 값과 일치하는지 확인합니다.
 - **업데이트** — 사용 중인 작업을 마치고 기존 `corechestra` 폴더를 저장소와 스킬 검색 경로 밖에 백업용으로 옮깁니다. 새 버전의 ZIP 파일명으로 설치 명령을 다시 실행합니다. 문제가 생기면 새 폴더를 옮기고 백업을 복원합니다.
 - **v0.2.0 이하** — 기존 `agent-orchestration` 폴더도 같은 방식으로 안전하게 옮깁니다. 직접 작성한 지침의 `$agent-orchestration`을 `$corechestra`로 바꾸고 새 세션에서 확인합니다. 이전 태그는 기존 이름을 유지합니다.
 - **제거** — 해당 프로젝트의 `.agents/skills/corechestra/`만 검색 경로 밖으로 옮긴 뒤 직접 추가한 호출 지침을 지웁니다. 필요한 파일을 확인한 뒤 옮긴 폴더를 삭제합니다. 개인 인수인계 문서와 Codex 기록은 별도로 남습니다.
 
 ```sh
-python -c "import hashlib,pathlib; print(hashlib.sha256(pathlib.Path('CoreChestra-v0.2.1.zip').read_bytes()).hexdigest())"
+python -c "import hashlib,pathlib; print(hashlib.sha256(pathlib.Path('CoreChestra-v0.3.0.zip').read_bytes()).hexdigest())"
 ```
 
 </details>
@@ -238,6 +238,6 @@ python -B .agents/skills/corechestra/scripts/context_monitor.py --allow-local-lo
 
 ---
 
-**v0.2.1**　[MIT 라이선스](LICENSE) · [변경 내역](CHANGELOG.md) · [스킬 지침](skills/corechestra/SKILL.md) · [합성 데이터 테스트](tests/test_context_monitor.py)
+**v0.3.0**　[MIT 라이선스](LICENSE) · [변경 내역](CHANGELOG.md) · [스킬 지침](skills/corechestra/SKILL.md) · [합성 데이터 테스트](tests/test_context_monitor.py)
 
 저장소 루트에서 `python -B -m unittest discover -s tests -v`로 테스트합니다. 배포 파일은 `python -B tools/build_release.py`로 생성합니다. 새 파일을 추가할 때는 [허용 목록](.gitignore)을 확인하세요.

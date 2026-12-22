@@ -224,7 +224,7 @@ def main():
         reason = str(exc) if isinstance(exc, ValueError) and str(exc) in allowed else "unavailable"
         print(json.dumps(dict(error=reason, action="check_manually")))
         return 2
-    print(json.dumps({"version": "0.2.1", "nodes": rows}, separators=(",", ":")))
+    print(json.dumps({"version": "0.3.0", "nodes": rows}, separators=(",", ":")))
     return 0 if all(r["used"] is not None for r in rows) else 1
 
 

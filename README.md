@@ -180,12 +180,12 @@ max_concurrent_threads_per_session = 24
 
 ### Install in a project
 
-Download **CoreChestra-v0.2.1.zip** from GitHub **Releases**. The automatically generated source archive has a different layout. If the release asset is unavailable, use the manual installation below.
+Download **CoreChestra-v0.3.0.zip** from [GitHub Releases](https://github.com/lquewip/CoreChestra/releases/tag/v0.3.0). The automatically generated source archive has a different layout. If the release asset is unavailable, use the manual installation below.
 
 For a **new installation**, run this command from your project root, replacing the ZIP path with its actual location. If `.agents/skills/corechestra/` already exists, follow the update instructions first. Extraction can overwrite matching files.
 
 ```sh
-python -m zipfile -e "CoreChestra-v0.2.1.zip" ".agents/skills"
+python -m zipfile -e "CoreChestra-v0.3.0.zip" ".agents/skills"
 ```
 
 1. Verify that `.agents/skills/corechestra/SKILL.md` exists. Without Python, extract the archive’s `corechestra` folder into `.agents/skills/`. From source, copy the entire [skill directory](skills/corechestra) there instead.
@@ -195,13 +195,13 @@ python -m zipfile -e "CoreChestra-v0.2.1.zip" ".agents/skills"
 <details>
 <summary>Verify the download, update, migrate or uninstall</summary>
 
-- **Verify** — Before extracting, compare the command output below with the value in `CoreChestra-v0.2.1.zip.sha256` from the same release.
+- **Verify** — Before extracting, compare the command output below with the value in `CoreChestra-v0.3.0.zip.sha256` from the same release.
 - **Update** — Finish active tasks and move the existing `corechestra` directory to a safe backup location outside the repository and skill search paths. Repeat the install command with the new ZIP filename. To roll back, move the new directory aside and restore the backup.
 - **From v0.2.0 or earlier** — Move the old `agent-orchestration` directory aside too. Replace `$agent-orchestration` with `$corechestra` in instructions you maintain and check a new session. Historical tags retain the old name.
 - **Uninstall** — Move only this project’s `.agents/skills/corechestra/` out of the search path and remove any invocation instructions you added. Delete the moved folder after checking for custom files. Private handoffs and Codex history remain separate.
 
 ```sh
-python -c "import hashlib,pathlib; print(hashlib.sha256(pathlib.Path('CoreChestra-v0.2.1.zip').read_bytes()).hexdigest())"
+python -c "import hashlib,pathlib; print(hashlib.sha256(pathlib.Path('CoreChestra-v0.3.0.zip').read_bytes()).hexdigest())"
 ```
 
 </details>
@@ -242,6 +242,6 @@ The estimate divides the last call’s tokens by its context limit. Recent activ
 
 ---
 
-**v0.2.1**　[MIT license](LICENSE) · [Changelog](CHANGELOG.md) · [Skill instructions](skills/corechestra/SKILL.md) · [Synthetic tests](tests/test_context_monitor.py)
+**v0.3.0**　[MIT license](LICENSE) · [Changelog](CHANGELOG.md) · [Skill instructions](skills/corechestra/SKILL.md) · [Synthetic tests](tests/test_context_monitor.py)
 
 From the repository root, run `python -B -m unittest discover -s tests -v` to test and `python -B tools/build_release.py` to build the release assets. Review the [allowlist](.gitignore) before adding files.

@@ -77,7 +77,7 @@ class SnapshotTests(unittest.TestCase):
                     self.assertEqual(monitor.main(), 2)
 
     def test_consent_is_not_persistent(self):
-        self.assertEqual(self.cli()["version"], "0.2.1")
+        self.assertEqual(self.cli()["version"], "0.3.0")
         self.assertEqual(self.cli(consent=False, status=2)["error"], "consent_required")
         self.assertEqual(self.cli("--allow-local", consent=False, status=2)["error"], "invalid_arguments")
 

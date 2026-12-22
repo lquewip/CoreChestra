@@ -2,7 +2,7 @@
 name: corechestra
 description: Handle urgency and pace changes (급해, 최고속, 감속) even on simple requests. Coordinate independent work, reviews, context checks, handoffs and authorized separate sessions (별도 세션). At Normal speed, evaluate usage savings on large repetitive tasks and manage the user’s savings preference (사용량 절감 설정). Skip other routine small requests unless explicitly invoked.
 metadata:
-  version: "0.2.1"
+  version: "0.3.0"
 ---
 
 # CoreChestra
