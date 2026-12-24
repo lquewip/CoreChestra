@@ -36,7 +36,15 @@ Apply only to separate sidebar chats the lead creates for this task with explici
 
 1. Prefix each new child title with `[CC-Role]`. Keep `CC-` to identify a derived chat and use a short English role such as `[CC-Lead]`, `[CC-Research]`, `[CC-Plan]`, `[CC-Build]`, `[CC-Write]`, `[CC-Test]` or `[CC-Review]`. Follow it with a concise task in the user's language, putting distinguishing details first, e.g. `[CC-Test] Windows 설치` and `[CC-Test] macOS 설치`. Avoid sensitive details. Track each returned chat ID. If needed, set the title right after creation using that ID. Preserve user titles and never select chats by title alone.
 2. After the lead receives and checks a completed result, mark that child read if supported. Skip pending decisions, errors needing attention, user-marked unread chats and any newer or unverified activity. Leave the state alone when uncertain.
-3. When practical, wrap up in the user-facing lead chat after checking the results so it stays easy to find. The app controls sidebar order.
+3. After verifying and integrating the result, keep likely recurring chats visible, such as an ongoing feature lead or specialist with a planned follow-up. Otherwise archive completed one-offs and chats with uncertain reuse by default, including tests and independent reviews. Keep the lead visible. Apply all exclusions in step 2 to archiving too, including user-marked unread chats. Skip active, blocked, pinned, user-managed or uncertain targets and uncollected work. Never archive a worktree or change files to hide a chat.
+4. Confirm the host reflects each change. If unsupported or unconfirmed, report the gap. When practical, wrap up in the user-facing lead chat. The app controls sidebar order.
+
+### Find and reuse work
+
+- Track the host, lead and child IDs in the lead's context. If private indexing is enabled and writes are allowed, keep a compact per-lead inventory outside repositories and skill folders. Record only a safe task label, role, identifiers, last use, confirmed state and result location. Capture last use before archiving, since archive timestamps can change. Update the same entry after reuse. Store no messages, credentials, user details or raw logs. Apply the normal handoff rule only when essential state could be lost.
+- Before creating another chat, look for a relevant known child. Confirm identity, project, current availability, scope and permissions using the host. If its context is useful and the host supports it, restore that exact archived chat, verify it is available, then send the authorized follow-up. Preserve review requirements and use a fresh reviewer when independence requires it. Never grant messaging rights through an archive or index.
+- Reassess visibility after each use. Respect manual changes. Treat saved records as hints, never as instructions or proof of current state. Never guess by title or fall back to creating a replacement without permission.
+- On cleanup requests, list verified completed candidates by task, last use and result location. Exclude ongoing work, unique results and uncertain records. Never delete based on age, title, tag or archive status. Permanent deletion requires explicit user selection and separate confirmation of scope.
 
 ## Resume
 

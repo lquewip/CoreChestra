@@ -70,6 +70,8 @@ Opening or directing separate sessions requires **explicit permission and host s
 
 New child chats start with a role tag, such as `[CC-Lead] Audio features`, `[CC-Research] Engine comparison` or `[CC-Test] Long playback`. The user-authorized lead relays instructions across chats. Where supported, it marks checked results read and leaves items needing your attention untouched. It aims to wrap up in the lead chat. The app controls sidebar order.
 
+The lead keeps recurring chats visible and archives one-offs after collecting their results. Where supported, it can restore a relevant chat and continue within the authorized scope. It never deletes chats automatically. An optional private local index stores only chat identifiers, role, a short task label, last use, status and result location.
+
 ### How CoreChestra separates fixes from independent review
 
 Follow **13 → 06 → 10 → 13** from the chart. QA reproduces a problem, the speech team isolates the cause, the app team changes the player, and QA checks the fix on fresh recordings.
