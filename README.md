@@ -123,7 +123,9 @@ The first field is the work mode. **S (Speed)** indicates how fast to work. **V 
 
 ### Adjusting the pace
 
-Use ordinary language or a speed code. Follow-ups on the same goal keep the current pace. At any speed, the lead can work alone when that's faster.
+Use ordinary language or a speed code. At any speed, the lead can work alone when that's faster.
+
+For the same goal, S2 or S3 carries over only if the lead confirms that **less than one hour has passed since the last reply finished**. At one hour or more, or if the gap is unverified, the pace resets to S1. Time spent waiting for a reply doesn't count. Messages sent while work is in progress keep the current pace. Fresh urgency and active instructions about speed or duration take priority.
 
 | Speed | Example request | How the lead works |
 | --- | --- | --- |

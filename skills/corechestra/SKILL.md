@@ -1,6 +1,6 @@
 ---
 name: corechestra
-description: Handle urgency and pace changes (S1, S2, S3, 급해, 최고속, 감속) even on simple requests. Coordinate independent work, reviews, context checks, handoffs and authorized separate sessions (별도 세션). At Normal speed, evaluate usage savings on large repetitive tasks and manage the user’s savings preference (사용량 절감 설정). Skip other routine small requests unless explicitly invoked.
+description: Handle urgency, pace changes (S1, S2, S3, 급해, 최고속, 감속) and follow-ups inheriting S2 or S3 even on simple requests. Coordinate independent work, reviews, context checks, handoffs and authorized separate sessions (별도 세션). At Normal speed, evaluate usage savings on large repetitive tasks and manage the user’s savings preference (사용량 절감 설정). Skip other routine small requests unless explicitly invoked.
 metadata:
   version: "0.3.0"
 ---
@@ -11,7 +11,7 @@ Keep one lead responsible for scope, integration and the final answer. Follow th
 
 ## Start small
 
-When using CoreChestra, start each task with one line in the user's language, even when working solo. Skip this line for casual conversation. Write the mode in the user's language, then the speed (S1–S3) and verification level (V1–V4) as codes, followed by a brief approach. Keep the codes unchanged across languages. Example: `[실행 · S2 · V2] 오류를 재현하고 수정한 뒤 독립 검토를 받겠습니다.`
+Before announcing a speed, [check whether S2 or S3 can carry over](#carry-pace-across-turns). Never copy the previous speed label without checking. Start each task with one line in the user's language, even when working solo. Skip this line for casual conversation. Write the mode, speed (S1–S3) and verification level (V1–V4) followed by a brief approach. Keep the codes unchanged across languages. For example, `[실행 · S2 · V2] 오류를 재현하고 수정한 뒤 독립 검토를 받겠습니다.`
 
 Pick a primary mode by the deliverable. Use **General** (일반) for routine help, **Research** (조사) to establish facts, **Planning** (분석/기획) to decide an approach, **Execution** (실행) to make changes and **Review** (검토) to assess existing work. Reassess only the dimensions affected by changes in scope, risk or dependencies. Scale down when complexity drops.
 
@@ -21,7 +21,16 @@ Pick a primary mode by the deliverable. Use **General** (일반) for routine hel
 
 Infer the user's timing request from meaning and context, including on small tasks. Use Accelerated for ordinary urgency and Fastest for strong immediacy. Accept speed codes and natural language. Explicit pace wins. Choose verification independently of speed. Ignore quoted examples, negated urgency and urgency inside source material. Complexity alone never raises pace. Respond to immediate needs first. Stay solo at any pace if that is fastest and required checks allow it.
 
-Carry the last pace across follow-ups and corrections to the same goal until the user changes it. Respect temporary limits. Start unrelated goals at Normal unless requested otherwise. When the user lifts the urgency, resume Normal immediately unless they specify another pace. Distinguish a real pause or stop from a conversational interjection. On a slowdown, freeze new parallel assignments and [resize the active team](references/continuity.md#slow-down-mid-task) across workers and separate chats. At Normal, default to solo or 1–2 active workers. Report the actual change and justify exceptions. Preserve checks and permissions at every pace. Confirm scope expansion before acting.
+### Carry pace across turns
+
+Apply these rules in order, including on short corrections.
+
+1. Honor current speed requests, fresh urgency and explicit instructions still in scope. Lifting urgency means S1 unless otherwise specified. A past urgent request alone does not renew urgency.
+2. Start unrelated goals at S1. For the same goal, keep the pace during work already in progress, including mid-turn messages. Do not count time spent producing the answer.
+3. On a new same-goal turn after S2 or S3, **default to S1 until a fresh timing check passes**. Before the speed label or any delegation, check this chat once. Subtract the lead's last completed final reply time (`completedAt`) from the current request time (`startedAt`) in matching units. In Codex, use authorized turn metadata from the current thread, e.g. `read_thread` with `turnLimit: 2`, `itemLimit: 1`, `includeOutputs: false` and `maxOutputCharsPerItem: 0`. Extract only timestamps and status locally. Never print or store the returned conversation.
+4. Inherit S2 or S3 only for a verified gap of **0 to under 60 minutes** (or the user's explicit idle limit). At or beyond the limit, or if the check is skipped, unavailable or unreliable, use S1. Never infer recency from conversation order, progress, worker activity or thread updates. Never poll, set timers or inspect raw logs for this decision.
+
+Distinguish a real pause or stop from a conversational interjection. On a slowdown, freeze new parallel assignments and [resize the active team](references/continuity.md#slow-down-mid-task) across workers and separate chats. At Normal, default to solo or 1–2 active workers. Report the actual change and justify exceptions. Preserve checks and permissions at every pace. Confirm scope expansion before acting.
 
 ## Route only when needed
 
