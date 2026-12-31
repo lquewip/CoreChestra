@@ -101,9 +101,35 @@ We gave CoreChestra three tasks in a simulated audio project without specifying 
 
 **No need to pick a model for every task.** Each time CoreChestra delegates, it weighs the task’s complexity against the strengths of the available models and selects a model and reasoning effort for each worker.
 
+### Reading the opening line
+
+> `[Execution · S2 · V2]` I'll reproduce the bug, fix it and get an independent review.
+
+The first field is the work mode. **S (Speed)** indicates how fast to work. **V (Verification)** indicates how thoroughly to check the result. Here, S2 speeds up the fix and V2 calls for an independent review. CoreChestra chooses the two levels independently.
+
+<details>
+<summary>See verification levels V1–V4</summary>
+
+| Level | Typical use | Check |
+| --- | --- | --- |
+| V1 | Small, reversible fix | Inspect the result and test the change. |
+| V2 | Routine feature or commit | Independent review at High in a separate context. |
+| V3 | Release, integration or high-impact change | Examine interactions and regressions at Extra High. |
+| V4 | A specific unresolved question | Use Max only with the user's explicit request or approval, within that scope. |
+
+[Independent review procedure](skills/corechestra/references/verification.md)
+
+</details>
+
 ### Adjusting the pace
 
-New tasks start at **Normal**. “I'm in a hurry” can select **Accelerated**, and “I need this right now” can select **Fastest**. The lead keeps that pace across follow-ups to the same goal. Accelerated avoids duplicate work. Fastest allows limited overlap when it saves time. Either can stay solo.
+Use ordinary language or a speed code. Follow-ups on the same goal keep the current pace. At any speed, the lead can work alone when that's faster.
+
+| Speed | Example request | How the lead works |
+| --- | --- | --- |
+| S1 · Normal | No speed specified | Starts new tasks here and delegates only when it helps. |
+| S2 · Accelerated | “I'm in a hurry” | Runs independent tasks in parallel without duplicating work. |
+| S3 · Fastest | “I need this right now” | Allows some overlap in analysis when it saves time. |
 
 “No rush anymore” returns to Normal. The lead preserves completed work and review standards. It normally resumes alone or with one or two active workers across chats and explains any temporary excess. When ownership changes, consider whether the receiver could resume without the old chat. If essential details such as a safe restart point or an exception could be lost, create a private temporary handoff and remove it after confirmation. Use an inline summary when the work is easy to resume or access is read-only.
 
@@ -119,20 +145,6 @@ During setup or the first promising task, choose **Save on**, **Save off**, **Th
 - `$corechestra Always enable usage savings at Normal speed.`
 - `$corechestra Turn off savings for this task only.`
 - `$corechestra Reset my saved savings preference.`
-
-<details>
-<summary>See the four review levels</summary>
-
-| Level | Typical use | Check |
-| --- | --- | --- |
-| V1 | Small, reversible fix | Inspect the result and test the change. |
-| V2 | Routine feature or commit | Independent review at High in a separate context. |
-| V3 | Release, integration or high-impact change | Examine interactions and regressions at Extra High. |
-| V4 | A specific unresolved question | Use Max within the approved scope only. |
-
-[Independent review procedure](skills/corechestra/references/verification.md)
-
-</details>
 
 ## Context and handoffs
 
